@@ -537,7 +537,7 @@ html{touch-action:manipulation}
 .cv-book-reviews-wrap .cv-book-reviews{grid-column:auto}
 .cv-book-also{color:#8a9aa2;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .cv-book-logos{display:flex;align-items:center;gap:12px}
-.cv-book-logos a{display:block;line-height:0}
-.cv-book-logos img{width:34px;height:34px;border-radius:8px;filter:grayscale(1);opacity:.6;transition:opacity .2s,filter .2s}
-.cv-book-logos a:hover img,.cv-book-logos a:focus-visible img{filter:none;opacity:1}
+
+.cv-book-logos img{display:block;width:34px;height:34px;border-radius:8px;filter:grayscale(1);opacity:.6}
+
 @media(max-width:1040px){.cv-book-reviews-wrap{grid-column:auto;order:4;align-items:flex-start}.cv-book-reviews-wrap .cv-book-reviews{order:0}}
