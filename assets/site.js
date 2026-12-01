@@ -667,6 +667,9 @@ if (lightboxPhotos.length) {
 
 // Cover Flow 3D: galleria fotografica con effetto prospettico (bagni, camere, sala giochi & bici)
 const initializeCoverflow = (coverflowGallery) => {
+  // Foto da mettere per prima solo da computer (da telefono resta l'ordine dell'HTML)
+  const desktopFirst = coverflowGallery.querySelector(':scope > .cv-photo[data-desktop-first]');
+  if (desktopFirst && window.matchMedia('(min-width: 761px)').matches) coverflowGallery.prepend(desktopFirst);
   const slides = Array.from(coverflowGallery.querySelectorAll(':scope > .cv-photo'));
   if (!slides.length) return;
 
