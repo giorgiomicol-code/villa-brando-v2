@@ -76,8 +76,8 @@ write('404.html', '''<!doctype html><html lang="it"><head><meta charset="utf-8">
 
 open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
-pages = ['it/', 'it/villa/', 'it/camere/', 'it/giardino/', 'it/gallery/', 'it/esperienze/', 'it/info/', 'it/prenota/',
-         'en/', 'en/villa/', 'en/rooms/', 'en/garden/', 'en/gallery/', 'en/experiences/', 'en/info/', 'en/book/', 'it/privacy/', 'en/privacy/', 'tour-eventi/']
+pages = ['it/', 'it/villa/', 'it/camere/', 'it/giardino/', 'it/gallery/', 'it/esperienze/', 'it/info/', 'it/faq/', 'it/prenota/',
+         'en/', 'en/villa/', 'en/rooms/', 'en/garden/', 'en/gallery/', 'en/experiences/', 'en/info/', 'en/faq/', 'en/book/', 'it/privacy/', 'en/privacy/', 'tour-eventi/']
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>https://{DOMAIN}/{p}</loc></url>\n' for p in pages) + '</urlset>\n')
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
