@@ -546,3 +546,5 @@ html{touch-action:manipulation}
 @media(max-width:1040px){.cv-book-reviews-wrap{grid-column:auto;order:4;align-items:flex-start}.cv-book-reviews-wrap .cv-book-reviews{order:0}}
 /* Hero Home su schermi molto larghi (widescreen): inquadratura più alta, con più tetto e un pezzo di cielo */
 @media (min-width:2000px){.elegance .cv-hero-bg img[data-photo-code="H1"]{object-position:center 25%}}
+/* Hero Home da computer: spazio in più sotto "Non una villa qualunque", pari alla distanza dal bordo della foto (~100 px) */
+@media (min-width:761px){.elegance .cv-hero-inner{padding-bottom:144px}}
