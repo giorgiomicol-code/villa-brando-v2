@@ -1,7 +1,7 @@
 .cv-brand-logo{display:block;width:176px;height:auto;object-fit:contain}
 .elegance .cv-hero-bg img{object-position:center 58%}
 .cv-hero-bg picture{display:contents}
-.elegance .cv-hero-bg img[data-photo-code="H1"]{object-position:center 25%}
+.elegance .cv-hero-bg img[data-photo-code="H1"]{object-position:center 60%}
 .cv-nav{grid-template-columns:190px 1fr auto}
 .cv-links{gap:clamp(13px,1.5vw,25px)}
 .cv-links a{white-space:nowrap}
@@ -544,3 +544,5 @@ html{touch-action:manipulation}
 .cv-book-logos img{display:block;width:34px;height:34px;border-radius:8px;filter:grayscale(1);opacity:.6}
 
 @media(max-width:1040px){.cv-book-reviews-wrap{grid-column:auto;order:4;align-items:flex-start}.cv-book-reviews-wrap .cv-book-reviews{order:0}}
+/* Hero Home da computer: più alta sugli schermi larghi, per mostrare l'intera inquadratura della foto */
+@media (min-width:761px){.elegance .cv-hero,.elegance .cv-hero-inner{min-height:min(calc(100vw / 2.1),calc(100vh - 110px))}}
