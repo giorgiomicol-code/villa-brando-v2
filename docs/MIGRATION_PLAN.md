@@ -84,3 +84,4 @@ Nessuna pagina sostituisce la versione pubblica prima dell'approvazione esplicit
 - **06/12/2026 — Hero Home ripristinata (IT/EN).** Di nuovo `<picture>`: vialetto fiorito da 761 px in su, terrazza su telefono; FAQ mantenute. Sorgente `villa-brando-v38` riallineato alle modifiche pubblicate solo su `gh-pages` (FAQ, schema.org, Instagram): da ora le modifiche vanno fatte nel sorgente e rigenerate con `tools/build_live.py`. Rollback: commit `64e22fc` su `gh-pages`.
 - **06/12/2026 — Hero Home: inquadratura da computer spostata in alto (center 25%) per mostrare il tetto anche su schermi larghi.** Rollback: commit `20f506f` su `gh-pages`.
 - **06/12/2026 — Hero Home da computer più alta su schermi larghi (altezza min(larghezza/2,1; schermo−110 px), inquadratura center 60%).** Rollback: commit `9ea66d2` su `gh-pages`.
+- **06/12/2026 — Hero Home riportata a ieri mattina (CSS identico al commit `8a8a55a`), FAQ mantenute.**
