@@ -86,3 +86,4 @@ Nessuna pagina sostituisce la versione pubblica prima dell'approvazione esplicit
 - **06/12/2026 — Hero Home da computer più alta su schermi larghi (altezza min(larghezza/2,1; schermo−110 px), inquadratura center 60%).** Rollback: commit `9ea66d2` su `gh-pages`.
 - **06/12/2026 — Hero Home riportata a ieri mattina (CSS identico al commit `8a8a55a`), FAQ mantenute.**
 - **06/12/2026 — Hero Home widescreen: da 2000 px di larghezza inquadratura `center 25%` (tetto e cielo); sotto i 2000 px invariata.** Rollback: commit `fb505f1` su `gh-pages`.
+- **06/12/2026 — Hero Home da computer: +100 px di spazio sotto "Non una villa qualunque" (padding-bottom 144 px).** Rollback: commit `213f217` su `gh-pages`.
