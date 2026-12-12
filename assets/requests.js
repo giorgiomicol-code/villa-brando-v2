@@ -9,9 +9,9 @@
 
   var WEB3FORMS_KEYS = [
     // villabrando.italy@gmail.com
-    '',
+    '1afd3586-c98e-42d9-8e09-b3b0781b24fb',
     // giorgiomicol@gmail.com
-    ''
+    'ac551338-68e8-4abb-9baf-09d2bb10dd14'
   ].filter(Boolean);
   var WHATSAPP = '393519768732';
   var EMAIL = 'villabrando.italy@gmail.com';
