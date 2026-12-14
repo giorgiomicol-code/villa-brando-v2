@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titolo %}Soggiorni{% endblock %}
+{% block contenuto %}
+<div class="intestazione">
+  <h1>Soggiorni</h1>
+  <a class="bottone primario" href="{{ url_for('nuovo_soggiorno') }}">+ Nuovo arrivo</a>
+</div>
+{% if not tabelle_ok %}
+<p class="messaggio avviso">Le tabelle di comuni e stati non sono ancora state scaricate: vai in <a href="{{ url_for('pagina_tabelle') }}">Tabelle</a> per poter cercare i luoghi per nome.</p>
+{% endif %}
+{% if da_inviare %}
+<p class="riepilogo"><strong>{{ da_inviare|length }}</strong> soggiorni con schedine ancora da inviare.</p>
+{% endif %}
+{% if soggiorni %}
+<ul class="schede">
+  {% for s in soggiorni %}
+  <li class="scheda">
+    <a href="{{ url_for('soggiorno', sid=s.id) }}">
+      <span class="scheda-titolo">{{ s.intestatario or "Nessun ospite" }}{% if s.riferimento %} · {{ s.riferimento }}{% endif %}</span>
+      <span class="scheda-dettagli">{{ s.data_arrivo[8:10] }}/{{ s.data_arrivo[5:7] }}/{{ s.data_arrivo[0:4] }} → {{ s.partenza.strftime('%d/%m/%Y') }} · {{ s.giorni }} nott{{ 'e' if s.giorni == 1 else 'i' }} · {{ s.num_ospiti }} osp{{ 'ite' if s.num_ospiti == 1 else 'iti' }}</span>
+      <span class="stato stato-{{ s.stato }}">{{ STATI[s.stato] }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Nessun soggiorno registrato. Inizia con <a href="{{ url_for('nuovo_soggiorno') }}">Nuovo arrivo</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block titolo %}Gestionale ospiti{% endblock %} · {{ cfg.struttura_nome or "Gestionale ospiti" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata">
+    <div class="testata-riga">
+      <a class="marchio" href="{{ url_for('home') }}">{{ cfg.struttura_nome or "Gestionale ospiti" }}</a>
+      {% if cfg.reale %}<span class="modalita reale">Invii reali</span>{% else %}<span class="modalita prova">Modalità prova</span>{% endif %}
+    </div>
+    {% if not accesso_protetto or session.autenticato %}
+    <nav aria-label="Menu principale">
+      <ul class="menu">
+        <li><a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Soggiorni</a></li>
+        <li><a href="{{ url_for('nuovo_soggiorno') }}" {% if request.endpoint == 'nuovo_soggiorno' %}aria-current="page"{% endif %}>+ Nuovo arrivo</a></li>
+        <li><a href="{{ url_for('ricevute') }}" {% if request.endpoint == 'ricevute' %}aria-current="page"{% endif %}>Ricevute</a></li>
+        <li><a href="{{ url_for('istat') }}" {% if request.endpoint == 'istat' %}aria-current="page"{% endif %}>ISTAT</a></li>
+        <li><a href="{{ url_for('pagina_copie') }}" {% if request.endpoint == 'pagina_copie' %}aria-current="page"{% endif %}>Copie</a></li>
+        <li><a href="{{ url_for('pagina_tabelle') }}" {% if request.endpoint == 'pagina_tabelle' %}aria-current="page"{% endif %}>Tabelle</a></li>
+        <li><a href="{{ url_for('impostazioni') }}" {% if request.endpoint == 'impostazioni' %}aria-current="page"{% endif %}>Impostazioni</a></li>
+        {% if accesso_protetto %}
+        <li><form method="post" action="{{ url_for('esci') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="link">Esci</button></form></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </header>
+  <main id="contenuto" class="pagina">
+    {% for avviso in cfg.avvisi %}<p class="messaggio avviso">{{ avviso }}</p>{% endfor %}
+    {% with messaggi = get_flashed_messages(with_categories=true) %}
+      {% if messaggi %}
+      <div class="messaggi" role="status">
+        {% for categoria, testo in messaggi %}<p class="messaggio {{ categoria }}">{{ testo }}</p>{% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+    {% block contenuto %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='luoghi.js') }}" defer></script>
+</body>
+</html>

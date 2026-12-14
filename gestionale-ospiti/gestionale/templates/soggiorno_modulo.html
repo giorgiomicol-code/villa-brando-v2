@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titolo %}{{ "Modifica soggiorno" if s.id else "Nuovo arrivo" }}{% endblock %}
+{% block contenuto %}
+<h1>{{ "Modifica soggiorno" if s.id else "Nuovo arrivo" }}</h1>
+<form method="post" class="modulo">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <fieldset>
+    <legend>Soggiorno</legend>
+    <div class="griglia">
+      <label>Data di arrivo
+        <input type="date" name="data_arrivo" value="{{ s.data_arrivo }}" max="{{ oggi.isoformat() }}" required>
+      </label>
+      <label>Notti di permanenza
+        <input type="number" name="giorni" value="{{ s.giorni }}" min="1" max="{{ max_giorni }}" required inputmode="numeric">
+        <small>Massimo {{ max_giorni }}, come richiesto dal portale.</small>
+      </label>
+      <label>Riferimento (facoltativo)
+        <input type="text" name="riferimento" value="{{ s.riferimento or '' }}" maxlength="80" placeholder="es. camera o prenotazione">
+      </label>
+      <label>Camere occupate
+        <input type="number" name="camere" value="{{ s.camere or 1 }}" min="1" inputmode="numeric">
+        <small>Serve solo per i dati ISTAT.</small>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Dati per l'ISTAT (ROSS 1000)</legend>
+    <div class="griglia">
+      <label>Canale di prenotazione
+        <select name="canale_prenotazione">{% for c in canali %}<option {% if c == s.canale_prenotazione %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+      </label>
+      <label>Tipo di turismo
+        <select name="tipo_turismo">{% for c in turismi %}<option {% if c == s.tipo_turismo %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+      </label>
+      <label>Mezzo di trasporto
+        <select name="mezzo_trasporto">{% for c in mezzi %}<option {% if c == s.mezzo_trasporto %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+      </label>
+    </div>
+    <label>Note interne
+      <textarea name="note" rows="2" maxlength="500">{{ s.note or '' }}</textarea>
+    </label>
+  </fieldset>
+  <div class="azioni">
+    <button class="bottone primario">{{ "Salva" if s.id else "Continua: inserisci gli ospiti" }}</button>
+    <a class="bottone" href="{{ url_for('soggiorno', sid=s.id) if s.id else url_for('home') }}">Annulla</a>
+  </div>
+</form>
+{% endblock %}

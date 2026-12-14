@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titolo %}Ricevute{% endblock %}
+{% block contenuto %}
+<h1>Ricevute di Alloggiati Web</h1>
+<p>Il portale rilascia una ricevuta in PDF per ogni giorno con invii. Si può scaricare per gli ultimi 30 giorni, escluso oggi. Le ricevute vengono salvate su questo computer.</p>
+<form method="post" class="modulo riga">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>Giorno <input type="date" name="data" value="{{ ieri.isoformat() }}" min="{{ minimo.isoformat() }}" max="{{ ieri.isoformat() }}" required></label>
+  <button class="bottone primario">Scarica ricevuta</button>
+</form>
+{% if ricevute %}
+<table class="tabella">
+  <thead><tr><th scope="col">Giorno</th><th scope="col">Scaricata il</th><th scope="col">File</th></tr></thead>
+  <tbody>
+  {% for r in ricevute %}
+  <tr><td>{{ r.data[8:10] }}/{{ r.data[5:7] }}/{{ r.data[0:4] }}</td><td>{{ r.scaricata_il.replace('T', ' ') }}</td>
+      <td><a href="{{ url_for('scarica_ricevuta', anno=r.file.split('/')[0], nome=r.file.split('/')[1]) }}">Apri PDF</a></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p>Nessuna ricevuta salvata.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titolo %}Soggiorno{% endblock %}
+{% block contenuto %}
+<div class="intestazione">
+  <h1>Soggiorno {{ s.data_arrivo[8:10] }}/{{ s.data_arrivo[5:7] }}/{{ s.data_arrivo[0:4] }}</h1>
+  <span class="stato stato-{{ s.stato }}">{{ STATI[s.stato] }}</span>
+</div>
+<p class="riepilogo">
+  Partenza {{ partenza.strftime('%d/%m/%Y') }} · {{ s.giorni }} nott{{ 'e' if s.giorni == 1 else 'i' }}
+  {% if s.riferimento %} · {{ s.riferimento }}{% endif %} · {{ s.camere }} camer{{ 'a' if s.camere == 1 else 'e' }}
+  {% if s.stato not in ('inviato', 'inviato_parziale') %} · <a href="{{ url_for('modifica_soggiorno', sid=s.id) }}">Modifica</a>{% endif %}
+</p>
+
+{% if problemi %}
+<div class="messaggio errore"><p><strong>Da sistemare prima dell'invio:</strong></p><ul>{% for p in problemi %}<li>{{ p }}</li>{% endfor %}</ul></div>
+{% endif %}
+
+<h2>Ospiti</h2>
+{% if ospiti %}
+<ul class="schede">
+  {% for o in ospiti %}
+  <li class="scheda ospite">
+    <div>
+      <span class="scheda-titolo">{{ o.cognome|upper }} {{ o.nome|upper }}</span>
+      <span class="scheda-dettagli">{{ TIPI[o.tipo_alloggiato] }} · {{ 'M' if o.sesso == 'M' else 'F' }} · nato/a il {{ o.data_nascita[8:10] }}/{{ o.data_nascita[5:7] }}/{{ o.data_nascita[0:4] }}{% if o.tipo_documento %} · {{ o.tipo_documento }} {{ o.numero_documento }}{% endif %}</span>
+      {% if o.inviata %}<span class="stato stato-inviato">Acquisita dal portale</span>{% endif %}
+      {% if o.esito %}<span class="esito">{{ o.esito }}</span>{% endif %}
+      {% if per_ospite[o.id] and not o.inviata %}<ul class="problemi">{% for p in per_ospite[o.id] %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% if not o.inviata %}
+    <div class="azioni-riga">
+      <a class="bottone piccolo" href="{{ url_for('modifica_ospite', oid=o.id) }}">Modifica</a>
+      <form method="post" action="{{ url_for('elimina_ospite', oid=o.id) }}" onsubmit="return confirm('Eliminare questo ospite?')">
+        <input type="hidden" name="csrf" value="{{ csrf() }}">
+        <button class="bottone piccolo pericolo">Elimina</button>
+      </form>
+    </div>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Nessun ospite inserito.</p>
+{% endif %}
+{% if s.stato != 'inviato' %}
+<p><a class="bottone" href="{{ url_for('nuovo_ospite', sid=s.id) }}">+ Aggiungi ospite</a></p>
+{% endif %}
+
+{% if ospiti and s.stato != 'inviato' %}
+<section class="pannello">
+  <h2>Invio ad Alloggiati Web</h2>
+  <p>1. <strong>Controlla</strong>: il portale verifica le schedine senza registrarle.<br>
+     2. <strong>Invia</strong>: le schedine corrette vengono acquisite dalla Questura.</p>
+  <div class="azioni">
+    <form method="post" action="{{ url_for('controlla', sid=s.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <button class="bottone">Controlla schedine</button>
+    </form>
+    <form method="post" action="{{ url_for('invia', sid=s.id) }}" class="conferma-invio">
+      <input type="hidden" name="csrf" value="{{ csrf() }}">
+      <label class="casella"><input type="checkbox" name="conferma" value="si" required> Ho verificato i dati con i documenti degli ospiti</label>
+      <button class="bottone primario">{{ "Invia alla Questura" if cfg.reale else "Prova l'invio (simulato)" }}</button>
+    </form>
+  </div>
+  {% if not cfg.reale %}<p class="nota">Modalità prova: nessun dato viene trasmesso. Per gli invii reali vedi Impostazioni.</p>{% endif %}
+</section>
+{% endif %}
+
+{% if invii %}
+<h2>Storico operazioni</h2>
+<table class="tabella">
+  <thead><tr><th scope="col">Data</th><th scope="col">Operazione</th><th scope="col">Esito</th><th scope="col">Corrette</th></tr></thead>
+  <tbody>
+  {% for i in invii %}
+  <tr><td>{{ i.eseguito_il.replace('T', ' ') }}</td><td>{{ i.operazione }}{% if i.modalita == 'prova' %} (prova){% endif %}</td><td>{{ i.esito_generale }}</td><td>{{ i.valide }}/{{ i.schedine }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if s.stato not in ('inviato', 'inviato_parziale') %}
+<form method="post" action="{{ url_for('elimina_soggiorno', sid=s.id) }}" class="in-fondo" onsubmit="return confirm('Eliminare il soggiorno e i suoi ospiti?')">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <button class="bottone pericolo piccolo">Elimina soggiorno</button>
+</form>
+{% endif %}
+{% endblock %}

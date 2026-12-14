@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titolo %}ISTAT ROSS 1000{% endblock %}
+{% block contenuto %}
+<h1>Movimento turistico ISTAT (ROSS 1000)</h1>
+<p>Crea il file XML con arrivi, partenze e camere occupate giorno per giorno, da caricare sul portale ROSS 1000 della Regione.</p>
+{% if not cfg.ross_codice or cfg.ross_camere_disponibili is none or cfg.ross_letti_disponibili is none %}
+<p class="messaggio avviso">Per creare il file servono in <code>config.ini</code>: codice struttura ROSS 1000, camere disponibili e letti disponibili.</p>
+{% endif %}
+<p class="messaggio avviso">Prima del primo caricamento reale, confronta il file con il tracciato ufficiale della tua Regione e fai una prova sul portale ROSS 1000.</p>
+<form method="post" class="modulo riga">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label>Dal <input type="date" name="inizio" value="{{ inizio.isoformat() }}" required></label>
+  <label>Al <input type="date" name="fine" value="{{ fine.isoformat() }}" required></label>
+  <button class="bottone primario">Crea file XML</button>
+</form>
+{% if files %}
+<h2>File creati</h2>
+<ul class="elenco">{% for f in files %}<li><a href="{{ url_for('scarica_istat', nome=f) }}">{{ f }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

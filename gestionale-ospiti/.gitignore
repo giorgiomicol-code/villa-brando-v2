@@ -1,0 +1,7 @@
+# Dati degli ospiti e credenziali: mai nel repository
+config.ini
+dati/
+*.sqlite
+*.zip
+__pycache__/
+.venv/

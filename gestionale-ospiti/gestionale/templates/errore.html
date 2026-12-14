@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titolo %}Errore{% endblock %}
+{% block contenuto %}
+<h1>Attenzione</h1>
+<p>{{ messaggio }}</p>
+<p><a href="{{ url_for('home') }}">Torna ai soggiorni</a></p>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titolo %}Tabelle{% endblock %}
+{% block contenuto %}
+<h1>Tabelle di riferimento</h1>
+<p>Comuni, stati e documenti usano i codici ufficiali di Alloggiati Web. Aggiornale ogni tanto (ad esempio ogni mese).</p>
+<table class="tabella">
+  <thead><tr><th scope="col">Tabella</th><th scope="col">Righe</th></tr></thead>
+  <tbody>{% for nome, n in stato.items() %}<tr><td>{{ nome }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody>
+</table>
+{% if not disponibili %}<p class="messaggio avviso">La tabella dei luoghi non è ancora completa.</p>{% endif %}
+<section class="pannello">
+  <h2>Scarica dal portale</h2>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <input type="hidden" name="azione" value="scarica">
+    <button class="bottone primario" {% if not cfg.reale %}disabled{% endif %}>Aggiorna tabelle da Alloggiati Web</button>
+  </form>
+  {% if not cfg.reale %}<p class="nota">Disponibile in modalità reale, con le credenziali configurate.</p>{% endif %}
+</section>
+<section class="pannello">
+  <h2>Carica un file CSV</h2>
+  <p>In alternativa, carica il file CSV scaricato dall'area "Tabelle" del portale Alloggiati Web.</p>
+  <form method="post" enctype="multipart/form-data" class="modulo riga">
+    <input type="hidden" name="csrf" value="{{ csrf() }}">
+    <input type="hidden" name="azione" value="carica">
+    <label>Tabella <select name="nome"><option>Luoghi</option><option>Tipi_Documento</option><option>Tipi_Alloggiato</option></select></label>
+    <label>File <input type="file" name="file" accept=".csv,.txt" required></label>
+    <button class="bottone">Carica</button>
+  </form>
+</section>
+{% endblock %}

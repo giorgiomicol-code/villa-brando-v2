@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block titolo %}{{ "Nuovo ospite" if nuovo else "Modifica ospite" }}{% endblock %}
+{% block contenuto %}
+<h1>{{ "Nuovo ospite" if nuovo else "Modifica ospite" }}</h1>
+<p class="riepilogo">Soggiorno dal {{ s.data_arrivo[8:10] }}/{{ s.data_arrivo[5:7] }}/{{ s.data_arrivo[0:4] }}, {{ s.giorni }} nott{{ 'e' if s.giorni == 1 else 'i' }}. <a href="{{ url_for('soggiorno', sid=s.id) }}">Torna al soggiorno</a></p>
+{% if not tabelle_ok %}<p class="messaggio avviso">Tabelle dei luoghi non scaricate: puoi scrivere direttamente il codice di 9 cifre del portale, oppure scaricarle da <a href="{{ url_for('pagina_tabelle') }}">Tabelle</a>.</p>{% endif %}
+<form method="post" class="modulo" id="modulo-ospite">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <fieldset>
+    <legend>Ospite</legend>
+    <label>Tipo
+      <select name="tipo_alloggiato" id="tipo_alloggiato" required>
+        {% for codice, nome in TIPI.items() %}<option value="{{ codice }}" {% if codice == o.tipo_alloggiato %}selected{% endif %}>{{ nome }}</option>{% endfor %}
+      </select>
+      <small>Ospite singolo, capo famiglia e capo gruppo devono indicare il documento. Familiari e membri del gruppo vanno inseriti dopo il loro capo.</small>
+    </label>
+    <div class="griglia">
+      <label>Cognome <input type="text" name="cognome" value="{{ o.cognome or '' }}" required maxlength="50" autocomplete="off" autocapitalize="characters"></label>
+      <label>Nome <input type="text" name="nome" value="{{ o.nome or '' }}" required maxlength="30" autocomplete="off" autocapitalize="characters"></label>
+    </div>
+    <fieldset class="radio">
+      <legend>Sesso</legend>
+      <label><input type="radio" name="sesso" value="M" {% if o.sesso == 'M' %}checked{% endif %} required> M</label>
+      <label><input type="radio" name="sesso" value="F" {% if o.sesso == 'F' %}checked{% endif %}> F</label>
+    </fieldset>
+    <label>Data di nascita <input type="date" name="data_nascita" value="{{ o.data_nascita or '' }}" max="{{ oggi.isoformat() }}" required></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Nascita e cittadinanza</legend>
+    <label>Stato di nascita
+      <input type="text" name="stato_nascita" value="{{ etichetta(o.stato_nascita) }}" data-luoghi="stati" required placeholder="es. ITALIA" autocomplete="off">
+    </label>
+    <div class="griglia solo-italia" data-stato="stato_nascita">
+      <label>Comune di nascita
+        <input type="text" name="comune_nascita" value="{{ etichetta(o.comune_nascita) }}" data-luoghi="comuni" placeholder="es. ROMA" autocomplete="off">
+      </label>
+      <label>Provincia (sigla)
+        <input type="text" name="provincia_nascita" value="{{ o.provincia_nascita or '' }}" maxlength="2" autocapitalize="characters">
+        <small>Compilata in automatico dalla tabella dei comuni.</small>
+      </label>
+    </div>
+    <label>Cittadinanza
+      <input type="text" name="cittadinanza" value="{{ etichetta(o.cittadinanza) }}" data-luoghi="stati" required placeholder="es. ITALIA" autocomplete="off">
+    </label>
+  </fieldset>
+
+  <fieldset id="documento">
+    <legend>Documento</legend>
+    <div class="griglia">
+      <label>Tipo di documento
+        <select name="tipo_documento">
+          <option value="">— scegli —</option>
+          {% for codice, nome in documenti %}<option value="{{ codice }}" {% if codice == o.tipo_documento %}selected{% endif %}>{{ nome }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Numero del documento <input type="text" name="numero_documento" value="{{ o.numero_documento or '' }}" maxlength="20" autocomplete="off" autocapitalize="characters"></label>
+    </div>
+    <label>Luogo di rilascio (comune italiano o stato estero)
+      <input type="text" name="luogo_rilascio" value="{{ etichetta(o.luogo_rilascio) }}" data-luoghi="tutti" autocomplete="off">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Residenza (solo per l'ISTAT, non va alla Questura)</legend>
+    <label>Stato di residenza
+      <input type="text" name="stato_residenza" value="{{ etichetta(o.stato_residenza) }}" data-luoghi="stati" autocomplete="off">
+    </label>
+    <label class="solo-italia" data-stato="stato_residenza">Comune di residenza
+      <input type="text" name="comune_residenza" value="{{ etichetta(o.comune_residenza) }}" data-luoghi="comuni" autocomplete="off">
+    </label>
+  </fieldset>
+
+  <div class="azioni">
+    <button class="bottone primario" name="poi" value="soggiorno">Salva</button>
+    {% if nuovo %}<button class="bottone" name="poi" value="altro">Salva e aggiungi un altro ospite</button>{% endif %}
+    <a class="bottone" href="{{ url_for('soggiorno', sid=s.id) }}">Annulla</a>
+  </div>
+  <label class="casella nota"><input type="checkbox" name="salva_comunque" value="1"> Salva anche se mancano dati (non potrà essere inviato finché non è completo)</label>
+</form>
+{% endblock %}

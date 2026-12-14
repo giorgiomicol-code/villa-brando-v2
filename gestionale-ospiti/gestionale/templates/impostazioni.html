@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titolo %}Impostazioni{% endblock %}
+{% block contenuto %}
+<h1>Impostazioni</h1>
+<p>Le impostazioni si modificano nel file <code>config.ini</code> (poi riavvia il programma). Le password non vengono mai mostrate.</p>
+<dl class="dati">
+  <dt>File di configurazione</dt><dd>{{ cfg.percorso_file or "non trovato" }}</dd>
+  <dt>Modalità</dt><dd>{{ "Reale: le schedine vengono inviate alla Questura" if cfg.reale else "Prova: nessun dato viene inviato" }}</dd>
+  <dt>Utente Alloggiati Web</dt><dd>{{ cfg.alloggiati_utente or "non impostato" }}</dd>
+  <dt>Password e WSKey</dt><dd>{{ "impostate" if cfg.alloggiati_password and cfg.alloggiati_wskey else "non impostate" }}</dd>
+  <dt>Cartella dati</dt><dd>{{ cfg.cartella_dati }}</dd>
+  <dt>Codice ROSS 1000</dt><dd>{{ cfg.ross_codice or "non impostato" }} · camere {{ cfg.ross_camere_disponibili if cfg.ross_camere_disponibili is not none else "?" }} · letti {{ cfg.ross_letti_disponibili if cfg.ross_letti_disponibili is not none else "?" }}</dd>
+  <dt>Server VPS</dt><dd>{{ cfg.vps_destinazione or "non configurato" }}</dd>
+  <dt>Accesso protetto da password</dt><dd>{{ "sì" if accesso_protetto else "no (solo uso su questo computer)" }}</dd>
+</dl>
+<form method="post">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <button class="bottone primario">Prova la connessione al portale</button>
+</form>
+{% endblock %}

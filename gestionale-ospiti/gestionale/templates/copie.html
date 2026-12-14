@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titolo %}Copie di sicurezza{% endblock %}
+{% block contenuto %}
+<h1>Copie di sicurezza</h1>
+<p>Tutti i dati sono già salvati su questo computer nella cartella <code>{{ cartella }}</code>. Qui puoi creare una copia completa (database, tracciati inviati, ricevute, file ISTAT) e inviarla al server VPS.</p>
+<form method="post" class="modulo riga">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <input type="hidden" name="azione" value="crea">
+  {% if cfg.vps_configurato %}<label class="casella"><input type="checkbox" name="anche_vps" value="1" checked> Invia anche al VPS</label>{% endif %}
+  <button class="bottone primario">Crea copia adesso</button>
+</form>
+{% if cfg.vps_configurato %}
+<p class="nota">VPS: <code>{{ cfg.vps_destinazione }}</code>{% if cfg.vps_copia_automatica %} · copia automatica dopo ogni invio reale{% endif %}</p>
+{% else %}
+<p class="messaggio avviso">Server VPS non configurato: compila la sezione <code>[vps]</code> di <code>config.ini</code> (vedi README).</p>
+{% endif %}
+{% if copie %}
+<table class="tabella">
+  <thead><tr><th scope="col">Copia</th><th scope="col">Creata</th><th scope="col">Dimensione</th><th scope="col">Azioni</th></tr></thead>
+  <tbody>
+  {% for c in copie %}
+  <tr><td>{{ c.nome }}</td><td>{{ c.data }}</td><td>{{ c.dimensione_kb }} KB</td>
+    <td class="azioni-riga"><a href="{{ url_for('scarica_copia', nome=c.nome) }}">Scarica</a>
+      {% if cfg.vps_configurato %}
+      <form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="azione" value="vps"><input type="hidden" name="nome" value="{{ c.nome }}"><button class="link">Invia al VPS</button></form>
+      {% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}
