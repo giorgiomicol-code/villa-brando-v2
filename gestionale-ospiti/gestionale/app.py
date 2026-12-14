@@ -5,12 +5,14 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import time
 from datetime import date, datetime, timedelta
 from functools import wraps
 from pathlib import Path
 
 from flask import (Flask, abort, flash, jsonify, redirect, render_template, request,
                    send_from_directory, session, url_for)
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash
 
 from . import copie, ross1000
@@ -57,7 +59,11 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Strict",
         MAX_CONTENT_LENGTH=20 * 1024 * 1024,
+        SESSION_COOKIE_SECURE=cfg.dietro_proxy_https,
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
     )
+    if cfg.dietro_proxy_https:  # dietro Caddy/Nginx: indirizzo reale del visitatore e schema https
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     archivio = Archivio(cfg.cartella_dati / "ospiti.sqlite")
     tabelle = Tabelle(cfg.cartella_dati / "tabelle")
     stato_client: dict = {"client": client}
@@ -75,6 +81,21 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
 
     # ---- sicurezza ---------------------------------------------------------
 
+    SOLO_AMMINISTRATORE = {"pagina_copie", "scarica_copia", "pagina_tabelle", "impostazioni"}
+    tentativi: dict[str, list[float]] = {}  # indirizzo -> orari dei tentativi falliti
+    MAX_TENTATIVI, FINESTRA = 5, 15 * 60
+
+    def bloccato(indirizzo: str) -> bool:
+        recenti = [t for t in tentativi.get(indirizzo, []) if time.time() - t < FINESTRA]
+        tentativi[indirizzo] = recenti
+        return len(recenti) >= MAX_TENTATIVI
+
+    def utente_corrente() -> str:
+        return session.get("utente", "") if cfg.accesso_protetto else ""
+
+    def amministratore() -> bool:
+        return not cfg.accesso_protetto or session.get("ruolo") == "amministratore"
+
     def token_csrf() -> str:
         if "csrf" not in session:
             session["csrf"] = secrets.token_urlsafe(32)
@@ -85,13 +106,19 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
         return {
             "cfg": cfg, "csrf": token_csrf, "STATI": STATI_SOGGIORNO, "TIPI": TIPI_ALLOGGIATO,
             "etichetta": tabelle.etichetta, "oggi": date.today(),
-            "accesso_protetto": bool(cfg.password_accesso_hash),
+            "accesso_protetto": cfg.accesso_protetto, "utente": utente_corrente(),
+            "amministratore": amministratore(),
         }
 
     @app.before_request
     def controlli():
-        if cfg.password_accesso_hash and request.endpoint not in ("accesso", "static") and not session.get("autenticato"):
-            return redirect(url_for("accesso", poi=request.path))
+        if cfg.accesso_protetto and request.endpoint not in ("accesso", "static"):
+            nome = session.get("utente")
+            if not nome or nome not in cfg.utenti or cfg.utenti[nome][0] != session.get("ruolo"):
+                session.clear()
+                return redirect(url_for("accesso", poi=request.path))
+            if request.endpoint in SOLO_AMMINISTRATORE and not amministratore():
+                abort(403)
         if request.method == "POST":
             inviato = request.form.get("csrf", "")
             if not inviato or not secrets.compare_digest(inviato, session.get("csrf", "")):
@@ -108,21 +135,33 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
 
     @app.route("/accesso", methods=["GET", "POST"])
     def accesso():
-        if not cfg.password_accesso_hash:
+        if not cfg.accesso_protetto:
             return redirect(url_for("home"))
         if request.method == "POST":
-            if check_password_hash(cfg.password_accesso_hash, request.form.get("password", "")):
+            indirizzo = request.remote_addr or "?"
+            if bloccato(indirizzo):
+                flash("Troppi tentativi sbagliati: riprova tra 15 minuti.", "errore")
+                return render_template("accesso.html"), 429
+            nome = request.form.get("utente", "").strip().lower()
+            password = request.form.get("password", "")
+            ruolo, impronta = cfg.utenti.get(nome, ("", ""))
+            if impronta and check_password_hash(impronta, password):
+                tentativi.pop(indirizzo, None)
                 session.clear()
-                session["autenticato"] = True
+                session.permanent = True
+                session["utente"], session["ruolo"] = nome, ruolo
+                app.logger.info("Accesso di %s", nome)
                 poi = request.args.get("poi", "/")
                 return redirect(poi if poi.startswith("/") and not poi.startswith("//") else "/")
-            flash("Password non corretta.", "errore")
+            tentativi.setdefault(indirizzo, []).append(time.time())
+            app.logger.warning("Accesso non riuscito per %r da %s", nome, indirizzo)
+            flash("Nome utente o password non corretti.", "errore")
         return render_template("accesso.html")
 
     @app.post("/esci")
     def esci():
         session.clear()
-        return redirect(url_for("accesso") if cfg.password_accesso_hash else url_for("home"))
+        return redirect(url_for("accesso") if cfg.accesso_protetto else url_for("home"))
 
     # ---- soggiorni ---------------------------------------------------------
 
@@ -170,7 +209,7 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
         if request.method == "POST":
             dati, errori = leggi_soggiorno(request.form)
             if not errori:
-                sid = archivio.crea_soggiorno(dati)
+                sid = archivio.crea_soggiorno(dati, utente_corrente())
                 flash("Soggiorno creato. Ora inserisci gli ospiti, iniziando da chi presenta il documento.", "ok")
                 return redirect(url_for("nuovo_ospite", sid=sid))
             for e in errori:
@@ -265,7 +304,7 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
             dati = leggi_ospite(request.form)
             errori = valida_ospite(dati, tabelle)
             if not errori or request.form.get("salva_comunque"):
-                archivio.aggiungi_ospite(sid, dati)
+                archivio.aggiungi_ospite(sid, dati, utente_corrente())
                 flash(f"{dati['cognome']} {dati['nome']} aggiunto.", "ok")
                 if request.form.get("poi") == "altro":
                     return redirect(url_for("nuovo_ospite", sid=sid))
@@ -296,7 +335,7 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
             dati = leggi_ospite(request.form)
             errori = valida_ospite(dati, tabelle)
             if not errori or request.form.get("salva_comunque"):
-                archivio.aggiorna_ospite(oid, dati)
+                archivio.aggiorna_ospite(oid, dati, utente_corrente())
                 flash("Dati aggiornati.", "ok")
                 return redirect(url_for("soggiorno", sid=s["id"]))
             for e in errori:
@@ -330,7 +369,7 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
         base = f"{ora:%Y%m%d_%H%M%S}_soggiorno{sid}_{operazione}_{cfg.modalita}"
         (cartella / f"{base}.txt").write_bytes("\r\n".join(righe).encode("utf-8"))
         (cartella / f"{base}.esito.json").write_text(json.dumps({
-            "operazione": operazione, "modalita": cfg.modalita, "eseguito_il": ora.isoformat(timespec="seconds"),
+            "operazione": operazione, "modalita": cfg.modalita, "utente": utente_corrente(), "eseguito_il": ora.isoformat(timespec="seconds"),
             "esito_generale": esito.generale.testo(), "schedine": len(righe), "valide": esito.valide,
             "dettaglio": [e.testo() for e in esito.dettaglio],
         }, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -361,7 +400,8 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
         file = salva_tracciato(sid, operazione, righe, esito)
         archivio.registra_invio(soggiorno_id=sid, operazione=operazione, modalita=cfg.modalita,
                                 schedine=len(righe), valide=esito.valide,
-                                esito_generale=esito.generale.testo(), file_tracciato=file)
+                                esito_generale=esito.generale.testo(), file_tracciato=file,
+                                utente=utente_corrente())
         if not esito.generale.esito:
             flash(f"Il portale ha risposto con un errore: {esito.generale.testo()}", "errore")
             return redirect(url_for("soggiorno", sid=sid))
@@ -554,6 +594,10 @@ def create_app(cfg: Config | None = None, client=None) -> Flask:
     @app.errorhandler(400)
     def richiesta_non_valida(e):
         return render_template("errore.html", messaggio=getattr(e, "description", "Richiesta non valida.")), 400
+
+    @app.errorhandler(403)
+    def vietato(e):
+        return render_template("errore.html", messaggio="Questa sezione è riservata all'amministratore."), 403
 
     @app.errorhandler(404)
     def non_trovato(e):

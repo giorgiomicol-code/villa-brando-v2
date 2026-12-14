@@ -81,6 +81,21 @@ class Archivio:
         self.percorso.parent.mkdir(parents=True, exist_ok=True)
         with self._connessione() as con:
             con.executescript(SCHEMA)
+            self._aggiorna_schema(con)
+
+    @staticmethod
+    def _aggiorna_schema(con) -> None:
+        """Aggiunge le colonne introdotte dopo la prima versione (archivi già esistenti)."""
+        nuove = {
+            "soggiorni": [("creato_da", "TEXT NOT NULL DEFAULT ''")],
+            "ospiti": [("creato_da", "TEXT NOT NULL DEFAULT ''"), ("modificato_da", "TEXT NOT NULL DEFAULT ''")],
+            "invii": [("utente", "TEXT NOT NULL DEFAULT ''")],
+        }
+        for tabella, colonne in nuove.items():
+            esistenti = {r["name"] for r in con.execute(f"PRAGMA table_info({tabella})")}
+            for nome, tipo in colonne:
+                if nome not in esistenti:
+                    con.execute(f"ALTER TABLE {tabella} ADD COLUMN {nome} {tipo}")
 
     @contextmanager
     def _connessione(self):
@@ -101,8 +116,9 @@ class Archivio:
         "canale_prenotazione", "tipo_turismo", "mezzo_trasporto", "note",
     )
 
-    def crea_soggiorno(self, dati: dict) -> int:
+    def crea_soggiorno(self, dati: dict, utente: str = "") -> int:
         valori = {k: dati[k] for k in self.CAMPI_SOGGIORNO if k in dati}
+        valori["creato_da"] = utente
         valori["creato_il"] = valori["aggiornato_il"] = adesso()
         colonne = ", ".join(valori)
         segnaposto = ", ".join("?" for _ in valori)
@@ -168,8 +184,9 @@ class Archivio:
         "stato_residenza", "comune_residenza",
     )
 
-    def aggiungi_ospite(self, sid: int, dati: dict) -> int:
+    def aggiungi_ospite(self, sid: int, dati: dict, utente: str = "") -> int:
         valori = {k: dati.get(k, "") for k in self.CAMPI_OSPITE}
+        valori["creato_da"] = valori["modificato_da"] = utente
         valori["soggiorno_id"] = sid
         valori["creato_il"] = valori["aggiornato_il"] = adesso()
         colonne = ", ".join(valori)
@@ -179,8 +196,9 @@ class Archivio:
             con.execute("UPDATE soggiorni SET stato = 'bozza', aggiornato_il = ? WHERE id = ?", (adesso(), sid))
             return int(cur.lastrowid)
 
-    def aggiorna_ospite(self, oid: int, dati: dict) -> None:
+    def aggiorna_ospite(self, oid: int, dati: dict, utente: str = "") -> None:
         valori = {k: dati.get(k, "") for k in self.CAMPI_OSPITE}
+        valori["modificato_da"] = utente
         valori["aggiornato_il"] = adesso()
         valori["esito"] = ""
         assegnazioni = ", ".join(f"{k} = ?" for k in valori)

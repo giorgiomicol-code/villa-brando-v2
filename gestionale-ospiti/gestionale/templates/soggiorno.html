@@ -23,6 +23,7 @@
     <div>
       <span class="scheda-titolo">{{ o.cognome|upper }} {{ o.nome|upper }}</span>
       <span class="scheda-dettagli">{{ TIPI[o.tipo_alloggiato] }} · {{ 'M' if o.sesso == 'M' else 'F' }} · nato/a il {{ o.data_nascita[8:10] }}/{{ o.data_nascita[5:7] }}/{{ o.data_nascita[0:4] }}{% if o.tipo_documento %} · {{ o.tipo_documento }} {{ o.numero_documento }}{% endif %}</span>
+      {% if o.creato_da %}<span class="esito">Inserito da {{ o.creato_da|capitalize }}{% if o.modificato_da and o.modificato_da != o.creato_da %}, modificato da {{ o.modificato_da|capitalize }}{% endif %}</span>{% endif %}
       {% if o.inviata %}<span class="stato stato-inviato">Acquisita dal portale</span>{% endif %}
       {% if o.esito %}<span class="esito">{{ o.esito }}</span>{% endif %}
       {% if per_ospite[o.id] and not o.inviata %}<ul class="problemi">{% for p in per_ospite[o.id] %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
@@ -69,10 +70,10 @@
 {% if invii %}
 <h2>Storico operazioni</h2>
 <table class="tabella">
-  <thead><tr><th scope="col">Data</th><th scope="col">Operazione</th><th scope="col">Esito</th><th scope="col">Corrette</th></tr></thead>
+  <thead><tr><th scope="col">Data</th><th scope="col">Operazione</th><th scope="col">Esito</th><th scope="col">Corrette</th><th scope="col">Utente</th></tr></thead>
   <tbody>
   {% for i in invii %}
-  <tr><td>{{ i.eseguito_il.replace('T', ' ') }}</td><td>{{ i.operazione }}{% if i.modalita == 'prova' %} (prova){% endif %}</td><td>{{ i.esito_generale }}</td><td>{{ i.valide }}/{{ i.schedine }}</td></tr>
+  <tr><td>{{ i.eseguito_il.replace('T', ' ') }}</td><td>{{ i.operazione }}{% if i.modalita == 'prova' %} (prova){% endif %}</td><td>{{ i.esito_generale }}</td><td>{{ i.valide }}/{{ i.schedine }}</td><td>{{ (i.utente or '—')|capitalize }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

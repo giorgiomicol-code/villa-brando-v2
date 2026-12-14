@@ -5,8 +5,8 @@ Programma per Villa Brando che permette di:
 1. **registrare gli ospiti** (soggiorno → ospiti, con ricerca di comuni e stati);
 2. **controllare e inviare le schedine** alla Questura tramite il **servizio web ufficiale** di Alloggiati Web;
 3. **scaricare le ricevute** PDF degli invii;
-4. **conservare una copia sul computer** (database, tracciati inviati, esiti, ricevute);
-5. **inviare una copia al server VPS** (manuale o automatica dopo ogni invio);
+4. **funzionare sul server VPS**, con utenti separati (Giorgio amministratore, Francesco operatore);
+5. **conservare le copie**: copia notturna sul server, da scaricare sul computer;
 6. **creare il file XML ISTAT in formato ROSS 1000** (arrivi, partenze, camere occupate).
 
 > Questo programma è separato dal sito web: non viene pubblicato su GitHub Pages e non contiene dati degli ospiti.
@@ -29,17 +29,62 @@ comuni, stati e documenti. Ogni schedina è una riga di 168 caratteri secondo il
 Il programma parte in **modalità prova**: tutto funziona, ma nessun dato viene inviato (le risposte sono simulate).
 Per gli invii veri imposta `modalita = reale` in `config.ini` e inserisci le credenziali.
 
-## Installazione sul computer
+## Come è organizzato
 
-Serve Python 3.10 o successivo (https://www.python.org).
+Il programma gira sul **server VPS di Giorgio**. Francesco e Giorgio lo aprono dal browser
+(computer, tablet o telefono) all'indirizzo scelto, ad esempio `https://ospiti.tuodominio.it`, ognuno con il proprio utente:
 
-1. Copia `config.example.ini` come `config.ini` e compilalo.
-2. Avvia:
-   - **Windows**: doppio clic su `avvia.bat`
-   - **Mac / Linux**: `./avvia.sh`
-3. Si apre il browser su `http://127.0.0.1:5050`.
+| Ruolo | Chi | Cosa può fare |
+|---|---|---|
+| amministratore | Giorgio | tutto: anche copie di sicurezza, tabelle, impostazioni |
+| operatore | Francesco | inserire soggiorni e ospiti, controllare e inviare le schedine, ricevute, file ISTAT |
 
-Alla prima esecuzione vengono installate le dipendenze (Flask, waitress) in una cartella `.venv`.
+Per ogni ospite e ogni invio resta scritto **chi** l'ha inserito o inviato.
+
+- I dati stanno sul server in `/var/lib/gestionale-ospiti` (accessibile solo al programma).
+- Ogni notte alle 3:15 il server crea una **copia di sicurezza** completa (se ne conservano 60).
+- Giorgio scarica le copie sul **proprio computer** dalla pagina **Copie** (pulsante "Scarica")
+  oppure con lo script `computer/scarica_copia.bat` (Windows) / `computer/scarica_copia.sh` (Mac).
+- Il collegamento è protetto da **HTTPS**; dopo 5 password sbagliate l'accesso si blocca per 15 minuti;
+  la sessione scade dopo 12 ore.
+
+## Installazione sul server VPS
+
+Serve un VPS con **Ubuntu o Debian** e un **nome di dominio** (es. `ospiti.tuodominio.it`) che punta all'indirizzo del VPS
+(record DNS di tipo A, da creare dal pannello del dominio).
+
+1. Copia la cartella `gestionale-ospiti` sul server, ad esempio dal tuo computer:
+   `scp -r gestionale-ospiti utente@INDIRIZZO-VPS:~/`
+2. Collegati al server (`ssh utente@INDIRIZZO-VPS`) ed esegui:
+   ```sh
+   cd ~/gestionale-ospiti
+   sudo ./server/installa.sh ospiti.tuodominio.it utente
+   ```
+   (`utente` è il tuo utente SSH: serve per scaricare le copie sul computer; si può omettere.)
+3. Lo script installa tutto, ti chiede nome e password del primo amministratore, avvia il servizio
+   e configura HTTPS con Caddy (certificato gratuito automatico). Se sul server c'è già Nginx o Apache,
+   non tocca nulla e indica il file di esempio `server/nginx.esempio.conf`.
+4. Aggiungi Francesco:
+   ```sh
+   sudo GESTIONALE_CONFIG=/opt/gestionale-ospiti/config.ini /opt/gestionale-ospiti/.venv/bin/python \
+        /opt/gestionale-ospiti/run.py --crea-utente francesco operatore --scrivi
+   sudo chown root:gestionale /opt/gestionale-ospiti/config.ini
+   sudo systemctl restart gestionale-ospiti
+   ```
+   Con lo stesso comando si cambia la password di un utente. Per toglierlo, cancella la sua riga in `[utenti]`.
+5. Completa `/opt/gestionale-ospiti/config.ini` (credenziali Alloggiati Web, dati ISTAT) con
+   `sudo nano /opt/gestionale-ospiti/config.ini`, poi `sudo systemctl restart gestionale-ospiti`.
+
+Per **aggiornare** il programma: copia la nuova cartella sul server e riesegui `installa.sh`
+(configurazione e dati non vengono toccati).
+
+Comandi utili sul server:
+
+```sh
+sudo systemctl status gestionale-ospiti       # stato del programma
+sudo journalctl -u gestionale-ospiti -n 50    # ultimi messaggi (accessi, errori)
+sudo systemctl start gestionale-copia         # crea subito una copia di sicurezza
+```
 
 ### Credenziali Alloggiati Web
 
@@ -55,39 +100,19 @@ password = ...
 wskey = ...
 ```
 
-In alternativa usa le variabili d'ambiente `ALLOGGIATI_UTENTE`, `ALLOGGIATI_PASSWORD`, `ALLOGGIATI_WSKEY`.
-Poi vai in **Impostazioni → Prova la connessione al portale** e in **Tabelle → Aggiorna tabelle**.
+Poi, da amministratore: **Impostazioni → Prova la connessione al portale** e **Tabelle → Aggiorna tabelle**.
+Quando cambi la password del portale (scade periodicamente) aggiornala anche qui.
 
-Attenzione: quando cambi la password del portale (scade periodicamente) va aggiornata anche qui.
+### Copia anche su un secondo server (facoltativo)
 
-## Copia sul server VPS
+La sezione `[vps]` di `config.ini` permette di mandare ogni copia anche a un altro server via `scp`,
+con una chiave SSH (vedi i commenti nel file). Con `copia_automatica = si` parte anche dopo ogni invio reale.
 
-La copia è un file zip con tutti i dati, inviato con `scp` (OpenSSH, già presente su Mac, Linux e Windows 10/11).
-L'accesso usa una **chiave SSH**, così nel programma non c'è nessuna password del server.
+## Prova sul proprio computer
 
-1. Sul computer crea una chiave (una sola volta): `ssh-keygen -t ed25519 -f ~/.ssh/villabrando_backup`
-2. Sul VPS crea un utente e una cartella riservata, ad esempio `/home/backup/ospiti` con permessi `700`,
-   e aggiungi la chiave pubblica (`~/.ssh/villabrando_backup.pub`) a `~/.ssh/authorized_keys` di quell'utente.
-3. In `config.ini`:
-
-```ini
-[vps]
-destinazione = backup@INDIRIZZO-DEL-VPS:/home/backup/ospiti
-porta_ssh = 22
-chiave_ssh = ~/.ssh/villabrando_backup
-copia_automatica = si
-```
-
-Con `copia_automatica = si`, dopo ogni invio reale riuscito viene creata una copia e mandata al VPS.
-Dalla pagina **Copie** si può creare e inviare una copia in qualsiasi momento.
-
-### Usare il programma direttamente sul VPS (facoltativo)
-
-È possibile anche far girare il programma sul VPS e usarlo dal browser. In questo caso:
-
-1. genera la password di accesso con `python run.py --crea-password` e copia la riga in `config.ini`;
-2. lascia `host = 127.0.0.1` e pubblicalo **solo** dietro un proxy HTTPS (es. Caddy o Nginx con certificato);
-3. il programma si rifiuta di partire su un indirizzo di rete senza password di accesso.
+Per provarlo senza server serve Python 3.10 o successivo: copia `config.example.ini` come `config.ini`,
+poi doppio clic su `avvia.bat` (Windows) o `./avvia.sh` (Mac/Linux). Si apre `http://127.0.0.1:5050`.
+Senza utenti configurati il programma accetta solo collegamenti da quel computer.
 
 ## ISTAT — ROSS 1000
 
@@ -130,8 +155,10 @@ gestionale/
   tracciato.py      tracciato record da 168 caratteri e controlli
   tabelle.py        comuni, stati, documenti
   ross1000.py       export XML ISTAT
-  copie.py          copia locale e copia sul VPS
+  copie.py          copie di sicurezza (zip) e invio a un altro server
   db.py             archivio SQLite
   app.py            interfaccia web
+server/             installazione sul VPS (script, servizi systemd, Caddy/Nginx)
+computer/           script per scaricare le copie dal server
 tests/              test automatici
 ```

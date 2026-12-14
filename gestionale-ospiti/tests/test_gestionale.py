@@ -365,17 +365,59 @@ class TestApplicazione(unittest.TestCase):
         r = c.get("/api/luoghi?tipo=comuni&q=borgo")
         self.assertEqual(r.get_json(), [f"BORGO DI PROVA (RM) · {COMUNE}"])
 
-    def test_accesso_con_password(self):
-        from werkzeug.security import generate_password_hash
-        c = self.app(password_accesso_hash=generate_password_hash("una-password-lunga"))
-        self.assertEqual(c.get("/").status_code, 302)
+    def accedi(self, c, nome, password):
         pagina = c.get("/accesso").get_data(as_text=True)
         token = re.search(r'name="csrf" value="([^"]+)"', pagina).group(1)
-        r = c.post("/accesso", data={"csrf": token, "password": "sbagliata"})
-        self.assertIn("non corretta", r.get_data(as_text=True))
-        r = c.post("/accesso?poi=/ricevute", data={"csrf": token, "password": "una-password-lunga"})
+        return token, c.post("/accesso?poi=/ricevute", data={"csrf": token, "utente": nome, "password": password})
+
+    def test_utenti_e_ruoli(self):
+        from werkzeug.security import generate_password_hash
+        utenti = {"giorgio": ("amministratore", generate_password_hash("password-di-giorgio")),
+                  "francesco": ("operatore", generate_password_hash("password-di-francesco"))}
+        c = self.app(utenti=utenti, dietro_proxy_https=True)
+        self.assertEqual(c.get("/").status_code, 302)
+        _, r = self.accedi(c, "francesco", "sbagliata")
+        self.assertIn("non corretti", r.get_data(as_text=True))
+        _, r = self.accedi(c, "Francesco", "password-di-francesco")
         self.assertEqual(r.headers["Location"], "/ricevute")
-        self.assertEqual(c.get("/").status_code, 200)
+        self.assertIn("Secure", r.headers["Set-Cookie"])
+        token = self.csrf(c)  # dopo l'accesso la sessione viene rinnovata
+        # l'operatore inserisce gli ospiti ma non vede copie, tabelle e impostazioni
+        pagina = c.get("/").get_data(as_text=True)
+        self.assertIn("Esci (Francesco)", pagina)
+        self.assertNotIn("Impostazioni", pagina)
+        for percorso in ("/copie", "/tabelle", "/impostazioni"):
+            self.assertEqual(c.get(percorso).status_code, 403, percorso)
+        sid = self.crea_soggiorno_con_famiglia(c, token)
+        self.assertIn("Inserito da Francesco", c.get(f"/soggiorni/{sid}").get_data(as_text=True))
+        c.post(f"/soggiorni/{sid}/controlla", data={"csrf": token})
+        self.assertIn("<td>Francesco</td>", c.get(f"/soggiorni/{sid}").get_data(as_text=True))
+
+        c2 = self.app(utenti=utenti)
+        self.accedi(c2, "giorgio", "password-di-giorgio")
+        self.assertEqual(c2.get("/copie").status_code, 200)
+
+    def test_blocco_dopo_troppi_tentativi(self):
+        from werkzeug.security import generate_password_hash
+        c = self.app(utenti={"giorgio": ("amministratore", generate_password_hash("password-di-giorgio"))})
+        for _ in range(5):
+            self.accedi(c, "giorgio", "sbagliata")
+        _, r = self.accedi(c, "giorgio", "password-di-giorgio")
+        self.assertEqual(r.status_code, 429)
+
+    def test_aggiornamento_archivio_esistente(self):
+        import sqlite3
+        vecchio = self.dati / "vecchio.sqlite"
+        con = sqlite3.connect(vecchio)
+        con.executescript("CREATE TABLE ospiti (id INTEGER PRIMARY KEY, soggiorno_id INTEGER);"
+                          "CREATE TABLE soggiorni (id INTEGER PRIMARY KEY);"
+                          "CREATE TABLE invii (id INTEGER PRIMARY KEY);")
+        con.close()
+        Archivio(vecchio)
+        con = sqlite3.connect(vecchio)
+        colonne = {r[1] for r in con.execute("PRAGMA table_info(ospiti)")}
+        con.close()
+        self.assertTrue({"creato_da", "modificato_da"} <= colonne)
 
 
 if __name__ == "__main__":

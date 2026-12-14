@@ -11,7 +11,7 @@
   <dt>Cartella dati</dt><dd>{{ cfg.cartella_dati }}</dd>
   <dt>Codice ROSS 1000</dt><dd>{{ cfg.ross_codice or "non impostato" }} · camere {{ cfg.ross_camere_disponibili if cfg.ross_camere_disponibili is not none else "?" }} · letti {{ cfg.ross_letti_disponibili if cfg.ross_letti_disponibili is not none else "?" }}</dd>
   <dt>Server VPS</dt><dd>{{ cfg.vps_destinazione or "non configurato" }}</dd>
-  <dt>Accesso protetto da password</dt><dd>{{ "sì" if accesso_protetto else "no (solo uso su questo computer)" }}</dd>
+  <dt>Utenti</dt><dd>{% if cfg.utenti %}{% for nome, dati in cfg.utenti.items() %}{{ nome|capitalize }} ({{ dati[0] }}){% if not loop.last %}, {% endif %}{% endfor %}{% else %}nessuno: accesso libero, solo su questo computer{% endif %}</dd>
 </dl>
 <form method="post">
   <input type="hidden" name="csrf" value="{{ csrf() }}">

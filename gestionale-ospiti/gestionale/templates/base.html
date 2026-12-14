@@ -14,18 +14,20 @@
       <a class="marchio" href="{{ url_for('home') }}">{{ cfg.struttura_nome or "Gestionale ospiti" }}</a>
       {% if cfg.reale %}<span class="modalita reale">Invii reali</span>{% else %}<span class="modalita prova">Modalità prova</span>{% endif %}
     </div>
-    {% if not accesso_protetto or session.autenticato %}
+    {% if not accesso_protetto or utente %}
     <nav aria-label="Menu principale">
       <ul class="menu">
         <li><a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Soggiorni</a></li>
         <li><a href="{{ url_for('nuovo_soggiorno') }}" {% if request.endpoint == 'nuovo_soggiorno' %}aria-current="page"{% endif %}>+ Nuovo arrivo</a></li>
         <li><a href="{{ url_for('ricevute') }}" {% if request.endpoint == 'ricevute' %}aria-current="page"{% endif %}>Ricevute</a></li>
         <li><a href="{{ url_for('istat') }}" {% if request.endpoint == 'istat' %}aria-current="page"{% endif %}>ISTAT</a></li>
+        {% if amministratore %}
         <li><a href="{{ url_for('pagina_copie') }}" {% if request.endpoint == 'pagina_copie' %}aria-current="page"{% endif %}>Copie</a></li>
         <li><a href="{{ url_for('pagina_tabelle') }}" {% if request.endpoint == 'pagina_tabelle' %}aria-current="page"{% endif %}>Tabelle</a></li>
         <li><a href="{{ url_for('impostazioni') }}" {% if request.endpoint == 'impostazioni' %}aria-current="page"{% endif %}>Impostazioni</a></li>
+        {% endif %}
         {% if accesso_protetto %}
-        <li><form method="post" action="{{ url_for('esci') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="link">Esci</button></form></li>
+        <li><form method="post" action="{{ url_for('esci') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="link">Esci ({{ utente|capitalize }})</button></form></li>
         {% endif %}
       </ul>
     </nav>

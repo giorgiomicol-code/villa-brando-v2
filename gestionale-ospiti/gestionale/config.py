@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 CARTELLA_PROGRAMMA = Path(__file__).resolve().parent.parent
+RUOLI = ("amministratore", "operatore")
 
 
 @dataclass
@@ -25,6 +26,9 @@ class Config:
     porta: int = 5050
     chiave_sessione: str = ""
     password_accesso_hash: str = ""
+    # nome utente -> (ruolo, impronta password). Ruoli: amministratore, operatore
+    utenti: dict[str, tuple[str, str]] = field(default_factory=dict)
+    dietro_proxy_https: bool = False
 
     alloggiati_utente: str = ""
     alloggiati_password: str = ""
@@ -44,6 +48,10 @@ class Config:
 
     percorso_file: Path | None = None
     avvisi: list[str] = field(default_factory=list)
+
+    @property
+    def accesso_protetto(self) -> bool:
+        return bool(self.utenti)
 
     @property
     def reale(self) -> bool:
@@ -90,6 +98,17 @@ def carica_config(percorso: str | os.PathLike | None = None) -> Config:
     cfg.porta = _intero(g.get("porta", "")) or cfg.porta
     cfg.chiave_sessione = (os.environ.get("GESTIONALE_CHIAVE_SESSIONE") or g.get("chiave_sessione", "") or "").strip()
     cfg.password_accesso_hash = (g.get("password_accesso_hash", "") or "").strip()
+    cfg.dietro_proxy_https = (g.get("dietro_proxy_https", "no") or "no").strip().lower() in ("si", "sì", "yes", "true", "1")
+    if ini.has_section("utenti"):
+        for nome, valore in ini["utenti"].items():
+            ruolo, _, impronta = (valore or "").strip().partition(":")
+            ruolo = ruolo.strip().lower()
+            if ruolo in RUOLI and impronta.strip():
+                cfg.utenti[nome.strip().lower()] = (ruolo, impronta.strip())
+            else:
+                cfg.avvisi.append(f"Utente {nome!r} ignorato: formato atteso  nome = ruolo:impronta  (vedi README).")
+    if cfg.password_accesso_hash and "amministratore" not in cfg.utenti:
+        cfg.utenti["amministratore"] = ("amministratore", cfg.password_accesso_hash)
 
     cfg.alloggiati_utente = (os.environ.get("ALLOGGIATI_UTENTE") or a.get("utente", "") or "").strip()
     cfg.alloggiati_password = (os.environ.get("ALLOGGIATI_PASSWORD") or a.get("password", "") or "").strip()
@@ -112,9 +131,9 @@ def carica_config(percorso: str | os.PathLike | None = None) -> Config:
             "Modalità reale attiva ma credenziali Alloggiati Web incomplete: "
             "compila utente, password e WSKey in config.ini o nelle variabili d'ambiente."
         )
-    if cfg.host not in ("127.0.0.1", "localhost") and not cfg.password_accesso_hash:
+    if (cfg.host not in ("127.0.0.1", "localhost") or cfg.dietro_proxy_https) and not cfg.utenti:
         cfg.avvisi.append(
-            "Il programma è raggiungibile dalla rete ma non ha una password di accesso: "
-            "imposta password_accesso_hash (vedi README) prima di usarlo sul VPS."
+            "Il programma è raggiungibile dalla rete ma non ha utenti con password: "
+            "crea gli utenti con  python run.py --crea-utente  (vedi README)."
         )
     return cfg

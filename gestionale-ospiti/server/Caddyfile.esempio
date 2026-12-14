@@ -1,0 +1,9 @@
+# Sostituisci ospiti.esempio.it con il dominio scelto (deve puntare all'indirizzo del VPS).
+ospiti.esempio.it {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:5050
+}

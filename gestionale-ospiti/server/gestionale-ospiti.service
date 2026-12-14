@@ -1,0 +1,22 @@
+[Unit]
+Description=Gestionale ospiti (Alloggiati Web, ISTAT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=gestionale
+Group=gestionale
+WorkingDirectory=/opt/gestionale-ospiti
+Environment=GESTIONALE_CONFIG=/opt/gestionale-ospiti/config.ini
+ExecStart=/opt/gestionale-ospiti/.venv/bin/python run.py --senza-browser
+Restart=on-failure
+RestartSec=10
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/gestionale-ospiti
+
+[Install]
+WantedBy=multi-user.target
