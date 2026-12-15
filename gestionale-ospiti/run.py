@@ -3,6 +3,7 @@
     python run.py                         avvia il programma (http://127.0.0.1:5050)
     python run.py --crea-utente NOME RUOLO crea la riga per un utente (ruolo: amministratore o operatore)
                                           con --scrivi la salva direttamente in config.ini
+                                          con --genera crea una password casuale e la mostra una volta
     python run.py --copia                 crea una copia di sicurezza (usato ogni notte sul server)
 """
 
@@ -10,6 +11,7 @@ import getpass
 import logging
 import os
 import re
+import secrets
 import sys
 from pathlib import Path
 import webbrowser
@@ -48,20 +50,28 @@ def scrivi_utente(riga: str, nome: str) -> Path:
 
 def crea_utente(argomenti: list[str]) -> int:
     scrivi = "--scrivi" in argomenti
+    genera = "--genera" in argomenti
     argomenti = [a for a in argomenti if not a.startswith("--")]
     if len(argomenti) != 2 or argomenti[1] not in RUOLI or not argomenti[0].isalnum():
         print("Uso: python run.py --crea-utente NOME RUOLO")
         print("     NOME solo lettere e numeri (es. giorgio), RUOLO = amministratore oppure operatore")
         return 1
     nome, ruolo = argomenti[0].lower(), argomenti[1]
-    password = getpass.getpass(f"Password per {nome} (almeno 12 caratteri): ")
-    if len(password) < 12:
-        print("Password troppo corta: usa almeno 12 caratteri.")
-        return 1
-    if password != getpass.getpass("Ripeti la password: "):
-        print("Le password non coincidono.")
-        return 1
+    if genera:
+        alfabeto = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        password = "-".join("".join(secrets.choice(alfabeto) for _ in range(5)) for _ in range(4))
+    else:
+        password = getpass.getpass(f"Password per {nome} (almeno 12 caratteri): ")
+        if len(password) < 12:
+            print("Password troppo corta: usa almeno 12 caratteri.")
+            return 1
+        if password != getpass.getpass("Ripeti la password: "):
+            print("Le password non coincidono.")
+            return 1
     riga = f"{nome} = {ruolo}:{generate_password_hash(password)}"
+    if genera:
+        print(f"Password di {nome}: {password}")
+        print("Annotala adesso: non verrà più mostrata.")
     if scrivi:
         print(f"Utente {nome} ({ruolo}) salvato in {scrivi_utente(riga, nome)}. Riavvia il programma.")
     else:

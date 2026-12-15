@@ -53,29 +53,31 @@ Per ogni ospite e ogni invio resta scritto **chi** l'ha inserito o inviato.
 Serve un VPS con **Ubuntu o Debian** e un **nome di dominio** (es. `ospiti.tuodominio.it`) che punta all'indirizzo del VPS
 (record DNS di tipo A, da creare dal pannello del dominio).
 
-1. Copia la cartella `gestionale-ospiti` sul server, ad esempio dal tuo computer:
-   `scp -r gestionale-ospiti utente@INDIRIZZO-VPS:~/`
-2. Collegati al server (`ssh utente@INDIRIZZO-VPS`) ed esegui:
+Indirizzo scelto: **https://ospiti.villabrando.com**. La procedura completa, pensata per essere eseguita da una chat
+con accesso al VPS Hostinger, è in [`PROMPT_INSTALLAZIONE_VPS.md`](PROMPT_INSTALLAZIONE_VPS.md). In breve:
+
+1. Scarica il repository privato sul server in `/opt/gestionale-ospiti-sorgente` (con una deploy key di sola lettura).
+2. Esegui:
    ```sh
-   cd ~/gestionale-ospiti
-   sudo ./server/installa.sh ospiti.tuodominio.it utente
+   cd /opt/gestionale-ospiti-sorgente
+   sudo ./server/installa.sh ospiti.villabrando.com
    ```
-   (`utente` è il tuo utente SSH: serve per scaricare le copie sul computer; si può omettere.)
-3. Lo script installa tutto, ti chiede nome e password del primo amministratore, avvia il servizio
-   e configura HTTPS con Caddy (certificato gratuito automatico). Se sul server c'è già Nginx o Apache,
-   non tocca nulla e indica il file di esempio `server/nginx.esempio.conf`.
-4. Aggiungi Francesco:
+3. Lo script installa il programma in `/opt/gestionale-ospiti`, mette i dati in `/var/lib/gestionale-ospiti`,
+   crea gli utenti `giorgio` (amministratore) e `francesco` (operatore), avvia il servizio e la copia notturna,
+   e configura HTTPS con Caddy. Se le porte 80/443 sono già usate da un altro web server, non lo tocca
+   e indica cosa aggiungere (modello `server/nginx.esempio.conf`).
+4. Per cambiare la password di un utente:
    ```sh
    sudo GESTIONALE_CONFIG=/opt/gestionale-ospiti/config.ini /opt/gestionale-ospiti/.venv/bin/python \
         /opt/gestionale-ospiti/run.py --crea-utente francesco operatore --scrivi
    sudo chown root:gestionale /opt/gestionale-ospiti/config.ini
    sudo systemctl restart gestionale-ospiti
    ```
-   Con lo stesso comando si cambia la password di un utente. Per toglierlo, cancella la sua riga in `[utenti]`.
 5. Completa `/opt/gestionale-ospiti/config.ini` (credenziali Alloggiati Web, dati ISTAT) con
    `sudo nano /opt/gestionale-ospiti/config.ini`, poi `sudo systemctl restart gestionale-ospiti`.
 
-Per **aggiornare** il programma: copia la nuova cartella sul server e riesegui `installa.sh`
+Per **aggiornare** il programma:
+`cd /opt/gestionale-ospiti-sorgente && git pull && sudo ./server/installa.sh ospiti.villabrando.com`
 (configurazione e dati non vengono toccati).
 
 Comandi utili sul server:
