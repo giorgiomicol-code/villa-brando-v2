@@ -19,7 +19,9 @@ valgono le istruzioni qui sotto.
 
 La useranno Giorgio (amministratore) e Francesco (operatore) da browser.
 
-- Repository GitHub **privato**: `giorgiomicol-code/gestionale-ospiti` (branch `main`)
+- Repository GitHub **privato** da creare: `giorgiomicol-code/gestionale-ospiti` (branch `main`)
+- Il codice oggi si trova nel repository pubblico `giorgiomicol-code/villa-brando-v2`,
+  branch `claude/cool-archimedes-r72h1v`, cartella `gestionale-ospiti/`
 - Indirizzo finale: **https://ospiti.villabrando.com**
 - Istruzioni tecniche complete: `README.md` del repository; installazione: `server/installa.sh`
 
@@ -36,7 +38,8 @@ Il programma ascolta solo su `127.0.0.1:5050`. Da Internet si raggiunge solo tra
 
 ## Regole
 
-1. Non toccare nulla fuori dalle cartelle e dai servizi elencati sopra, tranne la configurazione HTTPS
+1. Non modificare il repository `villa-brando-v2` (è del sito: lì si legge e basta).
+   Sul VPS non toccare nulla fuori dalle cartelle e dai servizi elencati sopra, tranne la configurazione HTTPS
    per `ospiti.villabrando.com` (punto 4).
 2. **Non modificare il DNS** di villabrando.com senza la mia conferma esplicita in questa chat.
 3. Non riavviare e non riconfigurare altri siti o servizi. Se per HTTPS serve cambiare un web server già esistente,
@@ -47,6 +50,18 @@ Il programma ascolta solo su `127.0.0.1:5050`. Da Internet si raggiunge solo tra
 
 ## Passi
 
+0. **Repository privato.** Se `giorgiomicol-code/gestionale-ospiti` non esiste ancora:
+   - crealo **privato**, vuoto, nel mio account GitHub;
+   - copia il contenuto della cartella `gestionale-ospiti/` del branch `claude/cool-archimedes-r72h1v`
+     di `giorgiomicol-code/villa-brando-v2` nella **radice** del nuovo repository;
+   - pubblicalo sul branch `main`, con un commit che dica che il codice arriva da quel branch;
+   - controlla che nel repository ci siano `README.md`, `run.py`, `gestionale/`, `server/installa.sh`
+     e **nessun** file `config.ini`, `dati/` o `.sqlite`.
+
+   Se in questa chat non hai i permessi per creare repository su GitHub, dimmelo. In quel caso, solo dopo
+   il mio OK, al passo 3 scarica il codice direttamente da `villa-brando-v2` (repository pubblico, nessuna chiave
+   necessaria): `git clone --branch claude/cool-archimedes-r72h1v --depth 1` in una cartella temporanea,
+   poi copia `gestionale-ospiti/` in `/opt/gestionale-ospiti-sorgente`.
 1. **Ricognizione, solo lettura.** Raccogli e mostrami:
    - sistema operativo (`cat /etc/os-release`);
    - spazio su disco libero;
