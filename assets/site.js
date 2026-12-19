@@ -200,20 +200,24 @@ document.querySelectorAll('[data-booking-form]').forEach((form) => {
       window.location.href = 'https://direct-book.com/properties/villabrando';
       return;
     }
+    // Dalla Home si va direttamente al motore Direct-book con date e ospiti già inseriti
+    // (un calendario in meno; la pagina Prenota resta per chi arriva dal menu)
     const values = new FormData(form);
-    const url = new URL(destination, window.location.origin);
+    const url = new URL('https://direct-book.com/properties/villabrando');
     url.searchParams.set('locale', form.dataset.locale || document.documentElement.lang || 'it');
     url.searchParams.set('checkInDate', values.get('checkin'));
     url.searchParams.set('checkOutDate', values.get('checkout'));
-    url.searchParams.set('adults', values.get('adults') || '2');
-    url.searchParams.set('children', values.get('children') || '0');
-    url.searchParams.set('infants', values.get('infants') || '0');
+    url.searchParams.set('items[0][adults]', values.get('adults') || '2');
+    url.searchParams.set('items[0][children]', values.get('children') || '0');
+    url.searchParams.set('items[0][infants]', values.get('infants') || '0');
+    url.searchParams.set('currency', 'EUR');
     window.gtag('event', 'booking_start', {
       page_location: location.href,
       language: document.documentElement.lang,
-      destination_url: `${url.pathname}${url.search}`
+      destination_url: url.toString()
     });
-    window.location.href = `${url.pathname}${url.search}`;
+    const buttonText = (form.querySelector('button[type="submit"]')?.textContent || '').trim();
+    window.vbTrackBookingConversion(buttonText, url.toString(), () => { window.location.href = url.toString(); });
   });
 });
 
@@ -280,6 +284,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
   const forms = Array.from(document.querySelectorAll('[data-booking-form], [data-direct-book]'));
   if (!forms.length) return;
   const MIN_NIGHTS = 3;
+  const ADVANCE_DAYS = 2; // preavviso: arrivo possibile da dopodomani (come su Little Hotelier)
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parse = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
@@ -287,6 +292,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
   const diffDays = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86400000);
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const firstArrival = new Date(today.getFullYear(), today.getMonth(), today.getDate() + ADVANCE_DAYS);
   const single = (n) => n === 1;
 
   let pop = null, active = null; // popup condiviso e modulo attivo
@@ -309,7 +315,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
 
     // stato
     let ci = parse(inEl.value), co = parse(outEl.value);
-    if (ci && ci < today) ci = null;
+    if (ci && ci < firstArrival) ci = null;
     if (!ci || !co || diffDays(ci, co) < MIN_NIGHTS) co = null;
     if (!ci) co = null;
     let hover = null, view = new Date((ci || today).getFullYear(), (ci || today).getMonth(), 1);
@@ -339,7 +345,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     sync();
 
     const isDisabled = (d) => {
-      if (d < today) return true;
+      if (d < firstArrival) return true;
       if (ci && !co) { const n = diffDays(ci, d); return n > 0 && n < MIN_NIGHTS; }
       return false;
     };
