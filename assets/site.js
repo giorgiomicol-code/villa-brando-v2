@@ -297,6 +297,25 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
 
   let pop = null, active = null; // popup condiviso e modulo attivo
 
+  // Notti già occupate (da Airbnb, aggiornate ogni 30 minuti da GitHub: data/availability.json)
+  const booked = new Set();
+  const isBooked = (d) => booked.has(iso(d));
+  const arrivalBlocked = (d) => {
+    if (d < firstArrival) return true;
+    for (let k = 0; k < MIN_NIGHTS; k++) if (isBooked(addDays(d, k))) return true;
+    return false;
+  };
+  try {
+    fetch('/data/availability.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || !Array.isArray(j.booked)) return;
+        j.booked.forEach((s) => booked.add(s));
+        if (pop && active) active.render();
+      })
+      .catch(() => {});
+  } catch (_) { /* senza dati si comporta come prima */ }
+
   const closePop = () => { if (pop) { pop.remove(); pop = null; } if (active) { active.trigIn.setAttribute('aria-expanded', 'false'); active.trigOut.setAttribute('aria-expanded', 'false'); active = null; } };
 
   forms.forEach((form) => {
@@ -306,8 +325,8 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     const it = (form.dataset.locale || document.documentElement.lang) === 'it';
     const loc = it ? 'it-IT' : 'en-GB';
     const L = it
-      ? { ph: 'gg/mm/aaaa', nights: ['notte', 'notti'], clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', min: `Minimo ${MIN_NIGHTS} notti`, pickOut: 'Scegli la partenza', pickIn: 'Scegli l’arrivo', cal: 'Calendario' }
-      : { ph: 'dd/mm/yyyy', nights: ['night', 'nights'], clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', min: `Minimum ${MIN_NIGHTS} nights`, pickOut: 'Choose check-out', pickIn: 'Choose check-in', cal: 'Calendar' };
+      ? { ph: 'gg/mm/aaaa', nights: ['notte', 'notti'], clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', min: `Minimo ${MIN_NIGHTS} notti`, legend: 'date barrate già prenotate', pickOut: 'Scegli la partenza', pickIn: 'Scegli l’arrivo', cal: 'Calendario' }
+      : { ph: 'dd/mm/yyyy', nights: ['night', 'nights'], clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', min: `Minimum ${MIN_NIGHTS} nights`, legend: 'crossed-out dates are booked', pickOut: 'Choose check-out', pickIn: 'Choose check-in', cal: 'Calendar' };
     const monthFmt = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' });
     const dayFmt = new Intl.DateTimeFormat(loc, { day: '2-digit', month: '2-digit', year: 'numeric' });
     const wdFmt = new Intl.DateTimeFormat(loc, { weekday: 'short' });
@@ -345,9 +364,14 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     sync();
 
     const isDisabled = (d) => {
-      if (d < firstArrival) return true;
-      if (ci && !co) { const n = diffDays(ci, d); return n > 0 && n < MIN_NIGHTS; }
-      return false;
+      if (ci && !co) {
+        const n = diffDays(ci, d);
+        if (n <= 0) return arrivalBlocked(d); // un giorno prima dell'arrivo diventa un nuovo arrivo
+        if (n < MIN_NIGHTS) return true;
+        for (let k = 0; k < n; k++) if (isBooked(addDays(ci, k))) return true; // tutte le notti del soggiorno libere
+        return false;
+      }
+      return arrivalBlocked(d);
     };
 
     const render = () => {
@@ -369,7 +393,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
           const day = new Date(y, mo, d);
           const dis = isDisabled(day);
           let cls = 'vb-cal-day';
-          if (dis) cls += ' is-off';
+          if (dis) cls += isBooked(day) ? ' is-booked' : ' is-off';
           if (ci && +day === +ci) cls += ' is-start';
           if (co && +day === +co) cls += ' is-end';
           if (ci && refEnd && day > ci && day < refEnd) cls += ' is-range';
@@ -379,7 +403,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
         html += '</div></div>';
       });
       const n = ci && co ? diffDays(ci, co) : 0;
-      html += `</div><div class="vb-cal-foot"><span class="vb-cal-info">${n ? `${n} ${L.nights[single(n) ? 0 : 1]}` : L.min}</span><span class="vb-cal-actions"><button type="button" class="vb-cal-clear" data-clear>${L.clear}</button><button type="button" class="vb-cal-done" data-close>${L.close}</button></span></div>`;
+      html += `</div><div class="vb-cal-foot"><span class="vb-cal-info">${n ? `${n} ${L.nights[single(n) ? 0 : 1]}` : L.min}${booked.size ? ` · ${L.legend}` : ''}</span><span class="vb-cal-actions"><button type="button" class="vb-cal-clear" data-clear>${L.clear}</button><button type="button" class="vb-cal-done" data-close>${L.close}</button></span></div>`;
       pop.innerHTML = html;
     };
 
