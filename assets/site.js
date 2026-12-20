@@ -325,8 +325,8 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     const it = (form.dataset.locale || document.documentElement.lang) === 'it';
     const loc = it ? 'it-IT' : 'en-GB';
     const L = it
-      ? { ph: 'gg/mm/aaaa', nights: ['notte', 'notti'], clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', min: `Minimo ${MIN_NIGHTS} notti`, legend: 'date barrate già prenotate', pickOut: 'Scegli la partenza', pickIn: 'Scegli l’arrivo', cal: 'Calendario' }
-      : { ph: 'dd/mm/yyyy', nights: ['night', 'nights'], clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', min: `Minimum ${MIN_NIGHTS} nights`, legend: 'crossed-out dates are booked', pickOut: 'Choose check-out', pickIn: 'Choose check-in', cal: 'Calendar' };
+      ? { ph: 'gg/mm/aaaa', nights: ['notte', 'notti'], clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', min: `Minimo ${MIN_NIGHTS} notti`, legend: 'date barrate già prenotate', short: (d) => `Il ${d} è libero, ma prima della prenotazione successiva non ci sono ${MIN_NIGHTS} notti: scegli un arrivo precedente. Il ${d} puoi sceglierlo come giorno di partenza.`, pickOut: 'Scegli la partenza', pickIn: 'Scegli l’arrivo', cal: 'Calendario' }
+      : { ph: 'dd/mm/yyyy', nights: ['night', 'nights'], clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', min: `Minimum ${MIN_NIGHTS} nights`, legend: 'crossed-out dates are booked', short: (d) => `${d} is free, but there aren’t ${MIN_NIGHTS} free nights before the next booking: choose an earlier arrival. You can pick ${d} as your departure day.`, pickOut: 'Choose check-out', pickIn: 'Choose check-in', cal: 'Calendar' };
     const monthFmt = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' });
     const dayFmt = new Intl.DateTimeFormat(loc, { day: '2-digit', month: '2-digit', year: 'numeric' });
     const wdFmt = new Intl.DateTimeFormat(loc, { weekday: 'short' });
@@ -374,6 +374,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
       return arrivalBlocked(d);
     };
 
+    let shortMsg = '';
     const render = () => {
       if (!pop) return;
       const two = window.innerWidth >= 720;
@@ -391,19 +392,22 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
         for (let i = 0; i < offset; i++) html += '<span></span>';
         for (let d = 1; d <= len; d++) {
           const day = new Date(y, mo, d);
-          const dis = isDisabled(day);
+          let dis = isDisabled(day);
           let cls = 'vb-cal-day';
-          if (dis) cls += isBooked(day) ? ' is-booked' : ' is-off';
+          // giorno libero che non può essere un arrivo solo per le 3 notti minime: non barrato, toccandolo si spiega
+          const short = dis && !isBooked(day) && day >= firstArrival && (!ci || co || diffDays(ci, day) <= 0);
+          if (short) { dis = false; cls += ' is-short'; }
+          else if (dis) cls += isBooked(day) ? ' is-booked' : ' is-off';
           if (ci && +day === +ci) cls += ' is-start';
           if (co && +day === +co) cls += ' is-end';
           if (ci && refEnd && day > ci && day < refEnd) cls += ' is-range';
           if (+day === +today) cls += ' is-today';
-          html += `<button type="button" class="${cls}" data-d="${iso(day)}"${dis ? ' disabled' : ''} aria-label="${longFmt.format(day)}">${d}</button>`;
+          html += `<button type="button" class="${cls}" data-d="${iso(day)}"${short ? ' data-short' : ''}${dis ? ' disabled' : ''} aria-label="${longFmt.format(day)}">${d}</button>`;
         }
         html += '</div></div>';
       });
       const n = ci && co ? diffDays(ci, co) : 0;
-      html += `</div><div class="vb-cal-foot"><span class="vb-cal-info">${n ? `${n} ${L.nights[single(n) ? 0 : 1]}` : L.min}${booked.size ? ` · ${L.legend}` : ''}</span><span class="vb-cal-actions"><button type="button" class="vb-cal-clear" data-clear>${L.clear}</button><button type="button" class="vb-cal-done" data-close>${L.close}</button></span></div>`;
+      html += `</div><div class="vb-cal-foot"><span class="vb-cal-info"${shortMsg ? ' role="status"' : ''}>${shortMsg || `${n ? `${n} ${L.nights[single(n) ? 0 : 1]}` : L.min}${booked.size ? ` · ${L.legend}` : ''}`}</span><span class="vb-cal-actions"><button type="button" class="vb-cal-clear" data-clear>${L.clear}</button><button type="button" class="vb-cal-done" data-close>${L.close}</button></span></div>`;
       pop.innerHTML = html;
     };
 
@@ -476,18 +480,20 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     const onOver = (e) => {
       if (window.matchMedia && window.matchMedia('(hover: none)').matches) return; // su touch niente evidenziazione al passaggio
       const b = e.target.closest('.vb-cal-day');
-      if (!b || b.disabled || !ci || co) return;
+      if (!b || b.disabled || b.hasAttribute('data-short') || !ci || co) return;
       const d = parse(b.dataset.d);
       if (d > ci && (!hover || +hover !== +d)) { hover = d; render(); }
     };
     const onClick = (e) => {
       const nav = e.target.closest('[data-nav]');
       if (nav) { shift(+nav.dataset.nav); return; }
-      if (e.target.closest('[data-clear]')) { ci = co = hover = null; sync(); render(); return; }
+      if (e.target.closest('[data-clear]')) { shortMsg = ''; ci = co = hover = null; sync(); render(); return; }
       if (e.target.closest('[data-close]')) { closePop(); return; }
       const b = e.target.closest('.vb-cal-day');
       if (!b || b.disabled) return;
       const d = parse(b.dataset.d);
+      if (b.hasAttribute('data-short')) { shortMsg = L.short(new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' }).format(d)); render(); return; }
+      shortMsg = '';
       if (!ci || co || d <= ci) { ci = d; co = null; hover = null; sync(); render(); return; }
       co = d; hover = null; sync(); closePop();
     };
