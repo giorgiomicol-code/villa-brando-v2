@@ -1,6 +1,9 @@
 name: Publish Villa Brando Version E
 
 # Publishes the current Version E snapshot — photo update 23.
+# Ogni pubblicazione aggiunge data/availability.json (notti occupate lette dal calendario Airbnb,
+# segreto AIRBNB_ICAL_URL). Ogni 30 minuti il controllo programmato rilegge il calendario
+# e ripubblica il sito solo se le notti occupate sono cambiate.
 
 on:
   push:
@@ -8,6 +11,8 @@ on:
       - main
       - gh-pages
   workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
 
 permissions:
   contents: read
@@ -16,7 +21,7 @@ permissions:
 
 concurrency:
   group: villa-brando-version-e-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -30,16 +35,36 @@ jobs:
         with:
           ref: gh-pages
 
+      - name: Checkout availability script
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: _vbtools
+          sparse-checkout: tools
+
+      - name: Notti occupate da Airbnb
+        id: availability
+        continue-on-error: true
+        env:
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+        run: python3 _vbtools/tools/availability.py data/availability.json https://www.villabrando.com/data/availability.json
+
+      - name: Remove script checkout
+        run: rm -rf _vbtools
+
       - name: Configure GitHub Pages
+        if: github.event_name != 'schedule' || steps.availability.outputs.changed == 'true'
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Upload version E
+        if: github.event_name != 'schedule' || steps.availability.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
 
       - name: Deploy version E
+        if: github.event_name != 'schedule' || steps.availability.outputs.changed == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
