@@ -598,3 +598,6 @@ html{touch-action:manipulation}
 .vb-cal-day.is-booked{color:#a7826b;background:#f4ece2;text-decoration:line-through;cursor:default}
 .vb-cal-day.is-short{color:#8a9aa3}
 .vb-cal-day.is-short:hover{background:transparent}
+/* giorno in cui arriva un altro ospite: mezza casella beige, non barrato (vale come partenza) */
+.vb-cal-day.is-turn{color:#a7826b;background:linear-gradient(135deg,transparent 50%,#f4ece2 50%)}
+.vb-cal-day.is-turn:hover{background:linear-gradient(135deg,transparent 50%,#f4ece2 50%)}
