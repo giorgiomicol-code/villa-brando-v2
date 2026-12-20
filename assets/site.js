@@ -305,6 +305,12 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     for (let k = 0; k < MIN_NIGHTS; k++) if (isBooked(addDays(d, k))) return true;
     return false;
   };
+  // primo giorno di una prenotazione raggiungibile come partenza (prima ci sono almeno le notti minime libere e un arrivo valido)
+  const canLeaveOn = (d) => {
+    if (!isBooked(d) || addDays(d, -MIN_NIGHTS) < firstArrival) return false;
+    for (let k = 1; k <= MIN_NIGHTS; k++) if (isBooked(addDays(d, -k))) return false;
+    return true;
+  };
   try {
     fetch('/villa-brando-v2/data/availability.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
@@ -325,8 +331,8 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     const it = (form.dataset.locale || document.documentElement.lang) === 'it';
     const loc = it ? 'it-IT' : 'en-GB';
     const L = it
-      ? { ph: 'gg/mm/aaaa', nights: ['notte', 'notti'], clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', min: `Minimo ${MIN_NIGHTS} notti`, legend: 'date barrate già prenotate', short: (d) => `Il ${d} è libero, ma prima della prenotazione successiva non ci sono ${MIN_NIGHTS} notti: scegli un arrivo precedente. Il ${d} puoi sceglierlo come giorno di partenza.`, pickOut: 'Scegli la partenza', pickIn: 'Scegli l’arrivo', cal: 'Calendario' }
-      : { ph: 'dd/mm/yyyy', nights: ['night', 'nights'], clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', min: `Minimum ${MIN_NIGHTS} nights`, legend: 'crossed-out dates are booked', short: (d) => `${d} is free, but there aren’t ${MIN_NIGHTS} free nights before the next booking: choose an earlier arrival. You can pick ${d} as your departure day.`, pickOut: 'Choose check-out', pickIn: 'Choose check-in', cal: 'Calendar' };
+      ? { ph: 'gg/mm/aaaa', nights: ['notte', 'notti'], clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', min: `Minimo ${MIN_NIGHTS} notti`, legend: 'date barrate già prenotate', short: (d) => `Il ${d} è libero, ma prima della prenotazione successiva non ci sono ${MIN_NIGHTS} notti: scegli un arrivo precedente. Il ${d} puoi sceglierlo come giorno di partenza.`, pickOut: 'Scegli la partenza', leave: 'Scegli il giorno di partenza (il giorno in cui lasci la villa)', turn: (d) => `Il ${d} arriva un altro ospite: puoi sceglierlo come giorno di partenza, non di arrivo.`, pickIn: 'Scegli l’arrivo', cal: 'Calendario' }
+      : { ph: 'dd/mm/yyyy', nights: ['night', 'nights'], clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', min: `Minimum ${MIN_NIGHTS} nights`, legend: 'crossed-out dates are booked', short: (d) => `${d} is free, but there aren’t ${MIN_NIGHTS} free nights before the next booking: choose an earlier arrival. You can pick ${d} as your departure day.`, pickOut: 'Choose check-out', leave: 'Choose your check-out day (the day you leave the villa)', turn: (d) => `Another guest arrives on ${d}: you can pick it as your check-out day, not as your check-in.`, pickIn: 'Choose check-in', cal: 'Calendar' };
     const monthFmt = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' });
     const dayFmt = new Intl.DateTimeFormat(loc, { day: '2-digit', month: '2-digit', year: 'numeric' });
     const wdFmt = new Intl.DateTimeFormat(loc, { weekday: 'short' });
@@ -396,18 +402,21 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
           let cls = 'vb-cal-day';
           // giorno libero che non può essere un arrivo solo per le 3 notti minime: non barrato, toccandolo si spiega
           const short = dis && !isBooked(day) && day >= firstArrival && (!ci || co || diffDays(ci, day) <= 0);
+          // giorno in cui arriva un altro ospite: mezza casella beige, si può scegliere come partenza
+          const turn = dis && !short && isBooked(day) && canLeaveOn(day) && (!ci || co || diffDays(ci, day) <= 0);
           if (short) { dis = false; cls += ' is-short'; }
+          else if (turn) { dis = false; cls += ' is-turn'; }
           else if (dis) cls += isBooked(day) ? ' is-booked' : ' is-off';
           if (ci && +day === +ci) cls += ' is-start';
           if (co && +day === +co) cls += ' is-end';
           if (ci && refEnd && day > ci && day < refEnd) cls += ' is-range';
           if (+day === +today) cls += ' is-today';
-          html += `<button type="button" class="${cls}" data-d="${iso(day)}"${short ? ' data-short' : ''}${dis ? ' disabled' : ''} aria-label="${longFmt.format(day)}">${d}</button>`;
+          html += `<button type="button" class="${cls}" data-d="${iso(day)}"${short ? ' data-short' : ''}${turn ? ' data-turn' : ''}${dis ? ' disabled' : ''} aria-label="${longFmt.format(day)}">${d}</button>`;
         }
         html += '</div></div>';
       });
       const n = ci && co ? diffDays(ci, co) : 0;
-      html += `</div><div class="vb-cal-foot"><span class="vb-cal-info"${shortMsg ? ' role="status"' : ''}>${shortMsg || `${n ? `${n} ${L.nights[single(n) ? 0 : 1]}` : L.min}${booked.size ? ` · ${L.legend}` : ''}`}</span><span class="vb-cal-actions"><button type="button" class="vb-cal-clear" data-clear>${L.clear}</button><button type="button" class="vb-cal-done" data-close>${L.close}</button></span></div>`;
+      html += `</div><div class="vb-cal-foot"><span class="vb-cal-info"${shortMsg ? ' role="status"' : ''}>${shortMsg || `${n ? `${n} ${L.nights[single(n) ? 0 : 1]}` : (ci && !co ? `${L.leave} · ${L.min}` : L.min)}${booked.size ? ` · ${L.legend}` : ''}`}</span><span class="vb-cal-actions"><button type="button" class="vb-cal-clear" data-clear>${L.clear}</button><button type="button" class="vb-cal-done" data-close>${L.close}</button></span></div>`;
       pop.innerHTML = html;
     };
 
@@ -480,7 +489,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
     const onOver = (e) => {
       if (window.matchMedia && window.matchMedia('(hover: none)').matches) return; // su touch niente evidenziazione al passaggio
       const b = e.target.closest('.vb-cal-day');
-      if (!b || b.disabled || b.hasAttribute('data-short') || !ci || co) return;
+      if (!b || b.disabled || b.hasAttribute('data-short') || b.hasAttribute('data-turn') || !ci || co) return;
       const d = parse(b.dataset.d);
       if (d > ci && (!hover || +hover !== +d)) { hover = d; render(); }
     };
@@ -492,6 +501,7 @@ document.querySelectorAll('[data-direct-book]').forEach((form) => {
       const b = e.target.closest('.vb-cal-day');
       if (!b || b.disabled) return;
       const d = parse(b.dataset.d);
+      if (b.hasAttribute('data-turn')) { shortMsg = L.turn(new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' }).format(d)); render(); return; }
       if (b.hasAttribute('data-short')) { shortMsg = L.short(new Intl.DateTimeFormat(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' }).format(d)); render(); return; }
       shortMsg = '';
       if (!ci || co || d <= ci) { ci = d; co = null; hover = null; sync(); render(); return; }
