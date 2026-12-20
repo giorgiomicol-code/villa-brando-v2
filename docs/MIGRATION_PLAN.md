@@ -94,3 +94,4 @@ Nessuna pagina sostituisce la versione pubblica prima dell'approvazione esplicit
 - **19/12/2026 — Prenotazione semplificata (IT/EN).** "Cerca" della Home porta direttamente a Direct-book con date e ospiti; calendario del sito con preavviso di 2 giorni (arrivo da dopodomani) e soggiorno minimo 3 notti; frase "Al passo successivo vedi subito se le date sono libere" sotto Cerca e nella pagina Prenota. JS v37. Rollback: commit `0148028` su `gh-pages`.
 - 2026-12-20 — Calendario con le notti già prenotate (da Airbnb, data/availability.json aggiornato ogni 30 minuti dal workflow). Rollback: gh-pages e5fc984, main prima di 14958c5.
 - 2026-12-20 — Calendario: barrate solo le notti prenotate; giorni liberi ma troppo corti con nota al tocco. Rollback: gh-pages a618332.
+- 2026-12-20 — Calendario: primo giorno occupato con mezza casella beige, valido come partenza. Rollback: gh-pages 3f9aadc.
