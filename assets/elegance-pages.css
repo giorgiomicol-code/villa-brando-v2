@@ -594,3 +594,5 @@ html{touch-action:manipulation}
 }
 /* Home: riga sotto "Cerca" */
 .cv-book-next{margin:10px 0 0;font-size:.8rem;line-height:1.4;text-align:center;color:#4b5a66}
+/* Calendario: notti già prenotate (da Airbnb) */
+.vb-cal-day.is-booked{color:#a7826b;background:#f4ece2;text-decoration:line-through;cursor:default}
