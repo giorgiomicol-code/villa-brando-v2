@@ -497,7 +497,7 @@ html{touch-action:manipulation}
 .vb-cal-day.is-today{font-weight:700;text-decoration:underline}
 .vb-cal-day.is-range{background:#f6edd0}
 .vb-cal-day.is-start,.vb-cal-day.is-end{background:#123e5b;color:#fff;border-radius:50%;font-weight:600}
-.vb-cal-day.is-off{color:#b8c2c7;text-decoration:line-through;cursor:default}
+.vb-cal-day.is-off{color:#c3ccd1;cursor:default}
 .vb-cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #e6e1d2;font-size:.74rem}
 .vb-cal-info{font-weight:600}
 .vb-cal-actions{display:flex;gap:8px}
@@ -596,3 +596,5 @@ html{touch-action:manipulation}
 .cv-book-next{margin:10px 0 0;font-size:.8rem;line-height:1.4;text-align:center;color:#4b5a66}
 /* Calendario: notti già prenotate (da Airbnb) */
 .vb-cal-day.is-booked{color:#a7826b;background:#f4ece2;text-decoration:line-through;cursor:default}
+.vb-cal-day.is-short{color:#8a9aa3}
+.vb-cal-day.is-short:hover{background:transparent}
