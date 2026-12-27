@@ -95,3 +95,4 @@ Nessuna pagina sostituisce la versione pubblica prima dell'approvazione esplicit
 - 2026-12-20 — Calendario con le notti già prenotate (da Airbnb, data/availability.json aggiornato ogni 30 minuti dal workflow). Rollback: gh-pages e5fc984, main prima di 14958c5.
 - 2026-12-20 — Calendario: barrate solo le notti prenotate; giorni liberi ma troppo corti con nota al tocco. Rollback: gh-pages a618332.
 - 2026-12-20 — Calendario: primo giorno occupato con mezza casella beige, valido come partenza. Rollback: gh-pages 3f9aadc.
+- 2026-12-27 — Giochi & bici: foto 4 del Cover Flow sostituita con l'angolo bambini (S4). Rollback: gh-pages cf92c50.
