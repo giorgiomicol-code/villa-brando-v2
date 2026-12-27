@@ -41,6 +41,7 @@
     });
   });
   function fromHash() {
+    if (!tabs.length) return; // pagine con un solo modulo (es. Business Stay)
     var hash = (location.hash || '').replace('#', '');
     select(/^(stay|soggiorno|soggiorni|eventi?|events?)$/.test(hash) ? tabs[1] : tabs[0]);
   }
@@ -134,6 +135,8 @@
       btn.disabled = true; btn.textContent = S.sending || '…';
       send(form, text).then(function () {
         showResult(form, true, text);
+        // richiesta inviata: evento per Google Analytics (solo se il visitatore ha accettato i cookie, gestito da site.js)
+        try { if (window.vbGtag) window.vbGtag('event', 'generate_lead', { form_name: form.getAttribute('data-rq-form') || 'richiesta', page_path: location.pathname }); } catch (err) {}
         btn.hidden = true;
       }, function () {
         showResult(form, false, text);
