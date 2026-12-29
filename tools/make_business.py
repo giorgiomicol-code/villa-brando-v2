@@ -21,8 +21,8 @@ RQ_V = '3'
 T = {
  'it': {
   'lang': 'it', 'other': 'en', 'locale': 'it_IT', 'tmpl': 'it/richieste', 'slug': 'business-stay', 'landing': 'business-stay/preventivo',
-  'title': 'Business Stay a Latina: villa privata per trasferte aziendali | Villa Brando',
-  'desc': 'Villa Brando Business Stay: residenza privata di 450 m² a Latina per dirigenti, tecnici e team in trasferta. 4 camere, 4 bagni, area ufficio, 2 posti auto. Preventivi per 7, 14 e 28 notti.',
+  'title': 'Alloggi per trasferte di lavoro a Latina | Villa Brando',
+  'desc': 'Villa esclusiva per professionisti e team in trasferta a Latina. Quattro camere, quattro bagni, Wi-Fi, parcheggio e cucina. Preventivi per 7, 14 e 28 notti.',
   'l_title': 'Alloggio per trasferte aziendali a Latina | Villa Brando Business Stay',
   'l_desc': 'Villa privata di 450 m² a Latina, riservata al vostro team: 4 camere, 4 bagni, area ufficio, Wi-Fi, 2 posti auto. Soggiorni di 7, 14 e 28 notti: chiedi un preventivo.',
   'kicker': 'Trasferte aziendali · Soggiorni lunghi · Latina',
@@ -89,8 +89,8 @@ T = {
  },
  'en': {
   'lang': 'en', 'other': 'it', 'locale': 'en_GB', 'tmpl': 'en/requests', 'slug': 'business-stay', 'landing': 'business-stay/quote',
-  'title': 'Business Stay in Latina: private villa for corporate travel | Villa Brando',
-  'desc': 'Villa Brando Business Stay: a 450 m² private residence in Latina, Italy, for executives, engineers and teams on assignment. 4 bedrooms, 4 bathrooms, office area, 2 parking spaces. Quotes for 7, 14 and 28 nights.',
+  'title': 'Business Accommodation in Latina, Italy | Villa Brando',
+  'desc': 'Private villa for business travellers and technical teams. Four bedrooms, four bathrooms, Wi-Fi, parking and kitchen. Tailored 7, 14 and 28-night stays.',
   'l_title': 'Corporate accommodation in Latina, Italy | Villa Brando Business Stay',
   'l_desc': 'A 450 m² private villa in Latina reserved for your team: 4 bedrooms, 4 bathrooms, office area, Wi-Fi, 2 parking spaces. Stays of 7, 14 and 28 nights: request a quote.',
   'kicker': 'Corporate travel · Long stays · Latina',
