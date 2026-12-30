@@ -632,3 +632,12 @@ html{touch-action:manipulation}
 .cv-biz-faq details p{margin:12px 0 0;line-height:1.6;font-size:.86rem}
 @media (max-width:1000px){.cv-biz-grid{grid-template-columns:repeat(2,1fr)}.cv-biz-area{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.cv-biz-grid,.cv-biz-area,.cv-biz-durs,.cv-biz-steps,.cv-biz-amenities{grid-template-columns:1fr}.cv-biz-hero-actions .cv-button{flex:1 1 100%;text-align:center}}
+.cv-biz-grid-3{grid-template-columns:repeat(3,1fr)}
+.cv-biz-center{justify-content:center}
+.cv-biz-dark.cv-button.outline{background:transparent;border:1px solid var(--cv-navy);color:var(--cv-navy)}
+.cv-biz-lead{max-width:860px;margin:0 auto;text-align:center}
+.cv-biz-lead h2{margin-bottom:14px}
+@media (max-width:1000px){.cv-biz-grid-3{grid-template-columns:1fr}}
+.cv-biz-hero .cv-wrap{padding-top:64px}
+.cv-biz-hero h1{font-size:clamp(2.6rem,6vw,5.6rem)}
+@media (max-width:760px){.cv-biz-hero .cv-wrap{padding-top:96px}.cv-biz-hero h1{font-size:clamp(2.4rem,11vw,3.6rem)}}
