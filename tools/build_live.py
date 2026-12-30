@@ -13,7 +13,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 shutil.copytree(os.path.join(SRC, 'assets'), os.path.join(OUT, 'assets'))
 shutil.copy(os.path.join(SRC, 'assets', 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))  # richiesta automatica dei browser
-for a, b in [('elegance/it', 'it'), ('elegance/en', 'en'), ('elegance/tour-eventi', 'tour-eventi')]:
+for a, b in [('elegance/it', 'it'), ('elegance/en', 'en'), ('elegance/de', 'de'), ('elegance/nl', 'nl'), ('elegance/tour-eventi', 'tour-eventi')]:
     shutil.copytree(os.path.join(SRC, a), os.path.join(OUT, b))
 
 def fix(text):
@@ -50,7 +50,7 @@ write('/', f'''<!doctype html><html lang="it"><head><meta charset="utf-8"><meta 
 <meta property="og:description" content="Villa intera in affitto a Latina, in uso esclusivo: 4 camere, 4 bagni, giardino privato e bici, fino a 9 ospiti. Vicino a Sabaudia, Circeo e Roma.">
 <meta property="og:image" content="https://{DOMAIN}/assets/official/hero-terrace-garden.jpeg"><meta property="og:url" content="https://{DOMAIN}/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://{DOMAIN}/it/"><link rel="alternate" hreflang="it" href="https://{DOMAIN}/it/"><link rel="alternate" hreflang="en" href="https://{DOMAIN}/en/">
+<link rel="canonical" href="https://{DOMAIN}/it/"><link rel="alternate" hreflang="it" href="https://{DOMAIN}/it/"><link rel="alternate" hreflang="en" href="https://{DOMAIN}/en/"><link rel="alternate" hreflang="de" href="https://{DOMAIN}/de/"><link rel="alternate" hreflang="nl" href="https://{DOMAIN}/nl/">
 <meta http-equiv="refresh" content="1; url=/it/">
 <script>var l=(navigator.language||'it').toLowerCase();location.replace((l.indexOf('it')===0?'/it/':'/en/')+location.search+location.hash);</script>
 </head><body><p><a href="/it/">Italiano</a> · <a href="/en/">English</a></p></body></html>''')
@@ -64,7 +64,7 @@ OLD = {
  '/italiano/gallery/camere': '/it/camere/', '/italiano/gallery/sala-giochi-e-bici': '/it/gallery/', '/italiano/gallery/animali-domestici': '/it/info/',
  '/italiano/escursioni': '/it/esperienze/', '/italiano/escursioni/info-turistiche': '/it/esperienze/', '/italiano/escursioni/nelle-vicinanze': '/it/esperienze/',
  '/italiano/recensioni': '/it/', '/italiano/contatti': '/it/info/', '/italiano/riservatezza': '/it/privacy/',
- '/book-your-stay': '/it/prenota/', '/house-rules': '/it/info/', '/electrical-system/tour-events': '/tour-eventi/',
+ '/villa-brando': '/it/', '/book-your-stay': '/it/prenota/', '/house-rules': '/it/info/', '/electrical-system/tour-events': '/tour-eventi/',
 }
 for old, new in OLD.items(): write(old, redirect_page(new))
 
@@ -76,8 +76,8 @@ write('404.html', '''<!doctype html><html lang="it"><head><meta charset="utf-8">
 
 open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
-pages = ['it/', 'it/villa/', 'it/camere/', 'it/giardino/', 'it/gallery/', 'it/esperienze/', 'it/info/', 'it/faq/', 'it/richieste/', 'it/business-stay/', 'it/prenota/',
-         'en/', 'en/villa/', 'en/rooms/', 'en/garden/', 'en/gallery/', 'en/experiences/', 'en/info/', 'en/faq/', 'en/requests/', 'en/business-stay/', 'en/book/', 'it/privacy/', 'en/privacy/', 'tour-eventi/']
+pages = ['it/', 'it/villa/', 'it/camere/', 'it/giardino/', 'it/gallery/', 'it/esperienze/', 'it/info/', 'it/faq/', 'it/richieste/', 'it/business-stay/', 'it/famiglie/', 'it/prenota/',
+         'en/', 'en/villa/', 'en/rooms/', 'en/garden/', 'en/gallery/', 'en/experiences/', 'en/info/', 'en/faq/', 'en/requests/', 'en/business-stay/', 'en/families/', 'en/book/', 'it/privacy/', 'en/privacy/', 'de/', 'nl/', 'tour-eventi/']
 open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>https://{DOMAIN}/{p}</loc></url>\n' for p in pages) + '</urlset>\n')
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')

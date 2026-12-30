@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = '/villa-brando-v2/elegance'
 A = '/villa-brando-v2/assets'
 DOMAIN = 'https://www.villabrando.com'
-CSS_V = '66'
+CSS_V = '67'
 RQ_V = '3'
 
 T = {
@@ -32,6 +32,7 @@ T = {
   'l_h1': 'Alloggio per trasferte aziendali a Latina',
   'l_lead': 'Una villa privata di 450 m² riservata solo al vostro team, vicina alle aree produttive e ai poli farmaceutici del territorio. Soggiorni di 7, 14 e 28 notti su preventivo.',
   'cta': 'Richiedi un preventivo', 'wa': 'Scrivi su WhatsApp',
+  'pos_h': 'Soggiorni aziendali a Latina – Quattro camere, una villa esclusiva per tutto il team', 'pos_p': 'Villa Brando offre una soluzione residenziale di livello superiore per ingegneri, consulenti, tecnici e professionisti in trasferta nel distretto industriale e farmaceutico pontino. Quattro camere, quattro bagni, cucina attrezzata, Wi‑Fi, parcheggio privato e ampi spazi comuni. Preventivi personalizzati per soggiorni di 7, 14 o 28 notti.',
   'why_eyebrow': 'Perché una villa', 'why_h': 'Più spazio, più privacy, più tempo per sé',
   'why_p': 'Dopo una giornata in stabilimento, in cantiere o in riunione, il vostro team rientra in una casa vera: ognuno ha il suo spazio, si lavora con calma e ci si ritrova a tavola. Nessuna hall, nessun corridoio condiviso con altri ospiti.',
   'why': [
@@ -44,12 +45,13 @@ T = {
   'feat': ['Villa intera di 450 m² su tre livelli', '4 camere matrimoniali e 4 bagni, fino a 9 ospiti', 'Giardino privato e recintato di 500 m²', 'Area ufficio con stampante', 'Wi‑Fi gratuito', 'Cucina completamente attrezzata e lavatrice', 'Aria condizionata nelle camere e nel salone', '2 posti auto', '8 biciclette, gratuite da 7 notti in su, e sala giochi', 'Lenzuola, asciugamani e kit bagno inclusi', 'Accoglienza di persona e assistenza su WhatsApp', 'Soggiorno minimo di 3 notti'],
   'rooms_note': 'Le camere vengono preparate in base al numero e alla composizione del gruppo.',
   'area_eyebrow': 'Il territorio', 'area_h': 'Vicina ai poli produttivi e farmaceutici',
-  'area_p': 'La provincia di Latina è uno dei principali poli farmaceutici italiani. Villa Brando si trova a Latina, in un quartiere residenziale vicino al centro, e le principali aree produttive del territorio si raggiungono in auto.',
+  'area_p': 'La provincia di Latina è uno dei principali poli farmaceutici italiani, con stabilimenti tra Latina, Aprilia, Cisterna e Sermoneta. Villa Brando si trova a Latina, in un quartiere residenziale vicino al centro, e le principali aree produttive del territorio si raggiungono in auto.',
   'area': [
     ('Latina Scalo', 'Agglomerato industriale e stazione ferroviaria sulla linea Roma–Napoli, a circa 20 minuti in auto dalla villa. Qui ha sede BSP Pharmaceuticals, specializzata nello sviluppo e nella produzione di farmaci oncologici.'),
     ('Borgo San Michele', 'Stabilimento farmaceutico di Johnson & Johnson Innovative Medicine (Janssen), tra i più grandi del territorio.'),
     ('Campoverde di Aprilia', 'Polo produttivo di AbbVie, con impianti di produzione e confezionamento di farmaci e di sintesi chimica.'),
     ('Cisterna di Latina e Mazzocchio', 'Agglomerati industriali del Consorzio Industriale del Lazio, a nord e a sud-est di Latina.'),
+    ('Sermoneta', 'Stabilimenti di chimica farmaceutica, tra cui quello di Alfasigma, ai piedi dei Monti Lepini.'),
     ('Borgo Sabotino', 'Ex centrale nucleare di Latina, in fase di smantellamento da parte di Sogin.'),
     ('Roma', 'In treno in circa 35 minuti dalla stazione di Latina, che dista circa 20 minuti in auto dalla villa.'),
   ],
@@ -100,6 +102,7 @@ T = {
   'l_h1': 'Corporate accommodation in Latina',
   'l_lead': 'A 450 m² private villa reserved for your team only, close to the area’s industrial and pharmaceutical hubs. Stays of 7, 14 and 28 nights on request.',
   'cta': 'Request a quote', 'wa': 'Message us on WhatsApp',
+  'pos_h': 'Corporate accommodation in Latina – Four bedrooms, one exclusive villa for your entire team', 'pos_p': 'Villa Brando offers spacious private accommodation for engineers, consultants, project teams and professionals working in the Latina industrial and pharmaceutical district. Four bedrooms, four bathrooms, a fully equipped kitchen, Wi‑Fi, private parking and generous living spaces make it suitable for extended business stays. Tailored quotations are available for stays of 7, 14 or 28 nights.',
   'why_eyebrow': 'Why a villa', 'why_h': 'More space, more privacy, more time to yourself',
   'why_p': 'After a day at the plant, on site or in meetings, your team comes back to a real home: everyone has their own space, work is calm and the day ends around one table. No lobby, no corridors shared with other guests.',
   'why': [
@@ -112,12 +115,13 @@ T = {
   'feat': ['Entire 450 m² villa on three levels', '4 double bedrooms and 4 bathrooms, up to 9 guests', '500 m² private, fenced garden', 'Office area with printer', 'Free Wi‑Fi', 'Fully equipped kitchen and washing machine', 'Air conditioning in the bedrooms and living room', '2 parking spaces', '8 bicycles, free for stays of 7 nights or more, and games room', 'Bed linen, towels and toiletries included', 'Personal welcome and WhatsApp assistance', 'Minimum stay of 3 nights'],
   'rooms_note': 'Bedrooms are made up according to the number and make-up of the group.',
   'area_eyebrow': 'The area', 'area_h': 'Close to industrial and pharmaceutical hubs',
-  'area_p': 'The province of Latina is one of Italy’s main pharmaceutical hubs. Villa Brando is in Latina, in a residential neighbourhood near the town centre, and the area’s main industrial zones are within reach by car.',
+  'area_p': 'The province of Latina is one of Italy’s main pharmaceutical hubs, with plants around Latina, Aprilia, Cisterna and Sermoneta. Villa Brando is in Latina, in a residential neighbourhood near the town centre, and the area’s main industrial zones are within reach by car.',
   'area': [
     ('Latina Scalo', 'Industrial area and railway station on the Rome–Naples line, about 20 minutes by car from the villa. Home to BSP Pharmaceuticals, specialised in developing and manufacturing oncology drugs.'),
     ('Borgo San Michele', 'Pharmaceutical plant of Johnson & Johnson Innovative Medicine (Janssen), one of the largest in the area.'),
     ('Campoverde di Aprilia', 'AbbVie production site, with pharmaceutical manufacturing, packaging and chemical synthesis plants.'),
     ('Cisterna di Latina and Mazzocchio', 'Industrial areas of the Consorzio Industriale del Lazio, north and south-east of Latina.'),
+    ('Sermoneta', 'Pharmaceutical chemistry plants, including Alfasigma’s, at the foot of the Lepini mountains.'),
     ('Borgo Sabotino', 'The former Latina nuclear power plant, being decommissioned by Sogin.'),
     ('Rome', 'About 35 minutes by train from Latina station, which is about 20 minutes by car from the villa.'),
   ],
@@ -296,7 +300,7 @@ def page(L, kind):
     head, foot = head_and_foot(L)
     h = build_head(L, head, kind)
     if kind == 'main':
-        main = (hero(L, 'main') + sec_why(L) + sec_feat(L) + sec_area(L) + sec_dur(L) + sec_how(L) + sec_form(L, '') + sec_faq(L)
+        main = (hero(L, 'main') + f'<section class="cv-section"><div class="cv-wrap cv-biz-lead"><h2 class="cv-heading">{L["pos_h"]}</h2><p class="cv-biz-sub">{esc(L["pos_p"])}</p></div></section>' + sec_why(L) + sec_feat(L) + sec_area(L) + sec_dur(L) + sec_how(L) + sec_form(L, '') + sec_faq(L)
                 + band(L, '#preventivo', L['cta']))
     else:
         main = (hero(L, 'landing') + sec_form(L, '-l', cream=True) + sec_why(L, cream=False) + sec_dur(L) + sec_area(L, short=True)

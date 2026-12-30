@@ -55,7 +55,7 @@
     try { localStorage.setItem(CONSENT_KEY, JSON.stringify(state)); } catch (e) {}
   }
   function buildBanner() {
-    var lang = document.documentElement.lang === 'en' ? 'en' : 'it';
+    var lang = document.documentElement.lang === 'it' ? 'it' : 'en'; // DE/NL: testo inglese
     var text = lang === 'en'
       ? { msg: 'Cookies?', accept: 'Ok', reject: 'No', more: 'Info' }
       : { msg: 'Cookie?', accept: 'Ok', reject: 'No', more: 'Info' };
