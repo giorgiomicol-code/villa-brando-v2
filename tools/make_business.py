@@ -15,24 +15,24 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = '/villa-brando-v2/elegance'
 A = '/villa-brando-v2/assets'
 DOMAIN = 'https://www.villabrando.com'
-CSS_V = '67'
+CSS_V = '68'
 RQ_V = '3'
 
 T = {
  'it': {
   'lang': 'it', 'other': 'en', 'locale': 'it_IT', 'tmpl': 'it/richieste', 'slug': 'business-stay', 'landing': 'business-stay/preventivo',
   'title': 'Alloggi per trasferte di lavoro a Latina | Villa Brando',
-  'desc': 'Villa esclusiva per professionisti e team in trasferta a Latina. Quattro camere, quattro bagni, Wi-Fi, parcheggio e cucina. Preventivi per 7, 14 e 28 notti.',
+  'desc': 'Villa esclusiva per professionisti e team in trasferta a Latina. Quattro camere, quattro bagni, Wi-Fi, parcheggio e cucina. Prenota online o chiedi un preventivo.',
   'l_title': 'Alloggio per trasferte aziendali a Latina | Villa Brando Business Stay',
-  'l_desc': 'Villa privata di 450 m² a Latina, riservata al vostro team: 4 camere, 4 bagni, area ufficio, Wi-Fi, 2 posti auto. Soggiorni di 7, 14 e 28 notti: chiedi un preventivo.',
+  'l_desc': 'Villa privata di 450 m² a Latina, riservata al vostro team: 4 camere, 4 bagni, area ufficio, Wi-Fi, 2 posti auto. Verifica disponibilità e prezzi e prenota online.',
   'kicker': 'Trasferte aziendali · Soggiorni lunghi · Latina',
   'h1': 'Villa Brando Business Stay',
   'lead': 'Una residenza privata di 450 m² a Latina, riservata solo al vostro gruppo: per dirigenti, professionisti, tecnici specializzati, consulenti e team aziendali in trasferta.',
   'l_kicker': 'Villa Brando Business Stay · Latina',
   'l_h1': 'Alloggio per trasferte aziendali a Latina',
-  'l_lead': 'Una villa privata di 450 m² riservata solo al vostro team, vicina alle aree produttive e ai poli farmaceutici del territorio. Soggiorni di 7, 14 e 28 notti su preventivo.',
-  'cta': 'Richiedi un preventivo', 'wa': 'Scrivi su WhatsApp',
-  'pos_h': 'Soggiorni aziendali a Latina – Quattro camere, una villa esclusiva per tutto il team', 'pos_p': 'Villa Brando offre una soluzione residenziale di livello superiore per ingegneri, consulenti, tecnici e professionisti in trasferta nel distretto industriale e farmaceutico pontino. Quattro camere, quattro bagni, cucina attrezzata, Wi‑Fi, parcheggio privato e ampi spazi comuni. Preventivi personalizzati per soggiorni di 7, 14 o 28 notti.',
+  'l_lead': 'Una villa privata di 450 m² riservata solo al vostro team, vicina alle aree produttive e ai poli farmaceutici del territorio. Verificate disponibilità e prezzi e prenotate online; per esigenze particolari è disponibile un preventivo su misura.',
+  'cta': 'Richiedi un preventivo aziendale', 'book': 'Verifica disponibilità e prezzi', 'wa': 'Scrivi su WhatsApp',
+  'pos_h': 'Soggiorni aziendali a Latina – Quattro camere, una villa esclusiva per tutto il team', 'pos_p': 'Villa Brando offre una soluzione residenziale di livello superiore per ingegneri, consulenti, tecnici e professionisti in trasferta nel distretto industriale e farmaceutico pontino. Quattro camere, quattro bagni, cucina attrezzata, Wi‑Fi, parcheggio privato e ampi spazi comuni. Si prenota direttamente online alle condizioni del sito; per trasferte ricorrenti o esigenze particolari è disponibile un preventivo personalizzato.',
   'why_eyebrow': 'Perché una villa', 'why_h': 'Più spazio, più privacy, più tempo per sé',
   'why_p': 'Dopo una giornata in stabilimento, in cantiere o in riunione, il vostro team rientra in una casa vera: ognuno ha il suo spazio, si lavora con calma e ci si ritrova a tavola. Nessuna hall, nessun corridoio condiviso con altri ospiti.',
   'why': [
@@ -66,25 +66,25 @@ T = {
   'dur_cta': 'Richiedi il preventivo',
   'how_eyebrow': 'Come funziona', 'how_h': 'Dal preventivo all’arrivo',
   'how': [
-    ('Richiesta', 'Compilate il modulo con date, numero di persone e durata, oppure scriveteci su WhatsApp.'),
-    ('Proposta', 'Vi rispondiamo con disponibilità e preventivo su misura per la vostra azienda.'),
+    ('Prenotazione', 'Scegliete le date nel motore di prenotazione e prenotate direttamente, alle condizioni del sito.'),
+    ('Preventivo, se serve', 'Per trasferte ricorrenti o esigenze particolari compilate il modulo: vi rispondiamo con una proposta su misura.'),
     ('Arrivo', 'All’arrivo il team viene accolto di persona; durante il soggiorno siamo raggiungibili su WhatsApp.'),
   ],
-  'form_eyebrow': 'Preventivo aziendale', 'form_h': 'Richiedi un preventivo',
-  'form_intro': 'Indicateci le esigenze della vostra trasferta: vi rispondiamo con disponibilità e preventivo. Non pubblichiamo tariffe fisse, perché ogni soggiorno aziendale è diverso.',
-  'f': {'company': 'Azienda', 'name': 'Referente', 'role': 'Ruolo', 'email': 'Email', 'phone': 'Telefono / WhatsApp', 'guests': 'Persone che soggiornano', 'duration': 'Durata', 'dur_opts': ['7 notti', '14 notti', '28 notti', 'Altra durata'], 'dates': 'Date', 'arrival': 'Arrivo', 'departure': 'Partenza', 'flex': 'Date flessibili', 'needs': 'Esigenze di lavoro e servizi', 'needs_ph': 'es. postazioni di lavoro, pulizie intermedie, cambio biancheria, parcheggio', 'notes': 'Note', 'optional': 'facoltativo', 'privacy': 'Ho letto l’<a href="%s/it/privacy/">informativa privacy</a> e acconsento all’uso dei dati per rispondere alla richiesta.' % P, 'send': 'Invia la richiesta', 'subject': 'Richiesta preventivo Business Stay'},
+  'form_eyebrow': 'Servizio facoltativo', 'form_h': 'Richiedi un preventivo aziendale',
+  'form_intro': 'Il preventivo è facoltativo: serve per trasferte ricorrenti, esigenze particolari o richieste personalizzate. Per prenotare subito usate il motore di prenotazione qui sopra.',
+  'f': {'company': 'Azienda', 'name': 'Referente', 'role': 'Ruolo', 'email': 'Email', 'phone': 'Telefono / WhatsApp', 'guests': 'Persone che soggiornano', 'duration': 'Durata', 'dur_opts': ['3–6 notti', '7–13 notti', '14–27 notti', '28 notti o più'], 'dates': 'Date', 'arrival': 'Arrivo', 'departure': 'Partenza', 'flex': 'Date flessibili', 'needs': 'Esigenze di lavoro e servizi', 'needs_ph': 'es. postazioni di lavoro, pulizie intermedie, cambio biancheria, parcheggio', 'notes': 'Note', 'optional': 'facoltativo', 'privacy': 'Ho letto l’<a href="%s/it/privacy/">informativa privacy</a> e acconsento all’uso dei dati per rispondere alla richiesta.' % P, 'send': 'Invia la richiesta', 'subject': 'Richiesta preventivo Business Stay'},
   'rq': {'send': 'Invia la richiesta', 'sending': 'Invio in corso…', 'ok_title': 'Grazie, richiesta inviata!', 'ok_text': 'Ti risponderemo al più presto con disponibilità e preventivo. Se vuoi, invia lo stesso riepilogo anche su WhatsApp: basta premere il pulsante e poi Invia.', 'err_text': 'Non è stato possibile inviare il modulo. Invia il riepilogo su WhatsApp o per email: è già scritto.', 'wa': 'Invia anche su WhatsApp', 'wa_only': 'Invia su WhatsApp'},
   'mail': 'Invia per email',
   'faq_eyebrow': 'Domande frequenti', 'faq_h': 'Business Stay: le risposte',
   'faq': [
     ('Villa Brando è adatta a soggiorni di lavoro?', 'Sì. La villa è in uso esclusivo e ha un’area ufficio con stampante, Wi‑Fi gratuito, 4 camere e 4 bagni: è pensata anche per dirigenti, professionisti, tecnici e team aziendali in trasferta nella zona di Latina.'),
     ('Quante persone può ospitare?', 'Fino a 9 ospiti, in 4 camere matrimoniali con 4 bagni. Le camere vengono preparate in base al numero e alla composizione del gruppo.'),
-    ('Si possono prenotare soggiorni di 7, 14 o 28 notti?', 'Sì. Il soggiorno minimo è di 3 notti; per 7, 14 e 28 notti o per durate diverse prepariamo un preventivo su misura, con pulizie intermedie e cambio biancheria da concordare.'),
+    ('Le aziende devono richiedere necessariamente un preventivo?', 'No. È possibile verificare direttamente la disponibilità e i prezzi e prenotare attraverso il normale motore di prenotazione. Il preventivo personalizzato è facoltativo.'),
     ('La villa ha posti auto?', 'Sì, la villa dispone di 2 posti auto.'),
     ('Dove si trova rispetto alle aree industriali?', 'Villa Brando è a Latina, in Via Torino 19, in un quartiere residenziale vicino al centro. Le principali aree produttive del territorio, come Latina Scalo, Borgo San Michele, Cisterna di Latina, Campoverde di Aprilia e Mazzocchio, si raggiungono in auto.'),
-    ('Quanto costa un soggiorno aziendale?', 'Non pubblichiamo tariffe fisse: il preventivo dipende da durata, numero di persone e servizi richiesti. Compilate il modulo o scriveteci su WhatsApp e vi rispondiamo con una proposta.'),
+    ('Quanto costa un soggiorno aziendale?', 'I prezzi per le vostre date si vedono subito nel motore di prenotazione, alle stesse condizioni per tutti gli ospiti. Per trasferte ricorrenti o esigenze particolari possiamo preparare un preventivo.'),
   ],
-  'band_h': 'Il vostro team, a casa', 'band_p': 'Raccontateci la vostra trasferta: vi rispondiamo con disponibilità e preventivo.',
+  'band_h': 'Il vostro team, a casa', 'band_p': 'Scegliete le date e verificate subito disponibilità e prezzi.',
   'more': 'Scopri Villa Brando Business Stay',
   'crumb_home': 'Home',
   'service_type': 'Alloggio per trasferte aziendali e soggiorni lunghi',
@@ -92,17 +92,17 @@ T = {
  'en': {
   'lang': 'en', 'other': 'it', 'locale': 'en_GB', 'tmpl': 'en/requests', 'slug': 'business-stay', 'landing': 'business-stay/quote',
   'title': 'Business Accommodation in Latina, Italy | Villa Brando',
-  'desc': 'Private villa for business travellers and technical teams. Four bedrooms, four bathrooms, Wi-Fi, parking and kitchen. Tailored 7, 14 and 28-night stays.',
+  'desc': 'Private villa for business travellers and technical teams. Four bedrooms, four bathrooms, Wi-Fi, parking and kitchen. Book online or request a quote.',
   'l_title': 'Corporate accommodation in Latina, Italy | Villa Brando Business Stay',
-  'l_desc': 'A 450 m² private villa in Latina reserved for your team: 4 bedrooms, 4 bathrooms, office area, Wi-Fi, 2 parking spaces. Stays of 7, 14 and 28 nights: request a quote.',
+  'l_desc': 'A 450 m² private villa in Latina reserved for your team: 4 bedrooms, 4 bathrooms, office area, Wi-Fi, 2 parking spaces. Check availability and prices and book online.',
   'kicker': 'Corporate travel · Long stays · Latina',
   'h1': 'Villa Brando Business Stay',
   'lead': 'A 450 m² private residence in Latina, reserved for your group only: for executives, professionals, specialised technicians, consultants and corporate teams on assignment.',
   'l_kicker': 'Villa Brando Business Stay · Latina',
   'l_h1': 'Corporate accommodation in Latina',
-  'l_lead': 'A 450 m² private villa reserved for your team only, close to the area’s industrial and pharmaceutical hubs. Stays of 7, 14 and 28 nights on request.',
-  'cta': 'Request a quote', 'wa': 'Message us on WhatsApp',
-  'pos_h': 'Corporate accommodation in Latina – Four bedrooms, one exclusive villa for your entire team', 'pos_p': 'Villa Brando offers spacious private accommodation for engineers, consultants, project teams and professionals working in the Latina industrial and pharmaceutical district. Four bedrooms, four bathrooms, a fully equipped kitchen, Wi‑Fi, private parking and generous living spaces make it suitable for extended business stays. Tailored quotations are available for stays of 7, 14 or 28 nights.',
+  'l_lead': 'A 450 m² private villa reserved for your team only, close to the area’s industrial and pharmaceutical hubs. Check availability and prices and book online; a tailored quote is available for special requirements.',
+  'cta': 'Request a corporate quote', 'book': 'Check availability and prices', 'wa': 'Message us on WhatsApp',
+  'pos_h': 'Corporate accommodation in Latina – Four bedrooms, one exclusive villa for your entire team', 'pos_p': 'Villa Brando offers spacious private accommodation for engineers, consultants, project teams and professionals working in the Latina industrial and pharmaceutical district. Four bedrooms, four bathrooms, a fully equipped kitchen, Wi‑Fi, private parking and generous living spaces make it suitable for extended business stays. You can book directly online at the published conditions; a tailored quotation is available for recurring trips or special requirements.',
   'why_eyebrow': 'Why a villa', 'why_h': 'More space, more privacy, more time to yourself',
   'why_p': 'After a day at the plant, on site or in meetings, your team comes back to a real home: everyone has their own space, work is calm and the day ends around one table. No lobby, no corridors shared with other guests.',
   'why': [
@@ -136,25 +136,25 @@ T = {
   'dur_cta': 'Request your quote',
   'how_eyebrow': 'How it works', 'how_h': 'From quote to arrival',
   'how': [
-    ('Request', 'Fill in the form with dates, number of people and length of stay, or message us on WhatsApp.'),
-    ('Proposal', 'We reply with availability and a quote tailored to your company.'),
+    ('Booking', 'Choose your dates in the booking engine and book directly, at the conditions shown on the site.'),
+    ('Quote, if needed', 'For recurring trips or special requirements fill in the form: we reply with a tailored proposal.'),
     ('Arrival', 'Your team is welcomed in person on arrival; during the stay we are available on WhatsApp.'),
   ],
-  'form_eyebrow': 'Corporate quote', 'form_h': 'Request a quote',
-  'form_intro': 'Tell us what your trip needs and we’ll reply with availability and a quote. We don’t publish fixed rates, because every corporate stay is different.',
-  'f': {'company': 'Company', 'name': 'Contact person', 'role': 'Role', 'email': 'Email', 'phone': 'Phone / WhatsApp', 'guests': 'People staying', 'duration': 'Length of stay', 'dur_opts': ['7 nights', '14 nights', '28 nights', 'Other length'], 'dates': 'Dates', 'arrival': 'Arrival', 'departure': 'Departure', 'flex': 'Flexible dates', 'needs': 'Work needs and services', 'needs_ph': 'e.g. workstations, mid-stay cleaning, linen changes, parking', 'notes': 'Notes', 'optional': 'optional', 'privacy': 'I have read the <a href="%s/en/privacy/">privacy notice</a> and agree to my data being used to answer this request.' % P, 'send': 'Send request', 'subject': 'Business Stay quote request'},
+  'form_eyebrow': 'Optional service', 'form_h': 'Request a corporate quote',
+  'form_intro': 'A quote is optional: it is for recurring trips, special requirements or tailored requests. To book straight away, use the booking engine above.',
+  'f': {'company': 'Company', 'name': 'Contact person', 'role': 'Role', 'email': 'Email', 'phone': 'Phone / WhatsApp', 'guests': 'People staying', 'duration': 'Length of stay', 'dur_opts': ['3–6 nights', '7–13 nights', '14–27 nights', '28 nights or more'], 'dates': 'Dates', 'arrival': 'Arrival', 'departure': 'Departure', 'flex': 'Flexible dates', 'needs': 'Work needs and services', 'needs_ph': 'e.g. workstations, mid-stay cleaning, linen changes, parking', 'notes': 'Notes', 'optional': 'optional', 'privacy': 'I have read the <a href="%s/en/privacy/">privacy notice</a> and agree to my data being used to answer this request.' % P, 'send': 'Send request', 'subject': 'Business Stay quote request'},
   'rq': {'send': 'Send request', 'sending': 'Sending…', 'ok_title': 'Thank you, request sent!', 'ok_text': 'We will reply as soon as possible with availability and a quote. If you like, send the same summary on WhatsApp too: just press the button and then Send.', 'err_text': 'The form could not be sent. Send the summary on WhatsApp or by email: it is already written.', 'wa': 'Also send on WhatsApp', 'wa_only': 'Send on WhatsApp'},
   'mail': 'Send by email',
   'faq_eyebrow': 'FAQ', 'faq_h': 'Business Stay: your questions',
   'faq': [
     ('Is Villa Brando suitable for business stays?', 'Yes. The villa is for exclusive use and has an office area with printer, free Wi‑Fi, 4 bedrooms and 4 bathrooms: it is designed for executives, professionals, technicians and corporate teams on assignment in the Latina area.'),
     ('How many people can stay?', 'Up to 9 guests, in 4 double bedrooms with 4 bathrooms. Bedrooms are made up according to the number and make-up of the group.'),
-    ('Can we book stays of 7, 14 or 28 nights?', 'Yes. The minimum stay is 3 nights; for 7, 14 and 28 nights or other lengths we prepare a tailored quote, with mid-stay cleaning and linen changes to be agreed.'),
+    ('Do companies have to request a quote?', 'No. You can check availability and prices directly and book through the normal booking engine. A tailored quote is optional.'),
     ('Is there parking?', 'Yes, the villa has 2 parking spaces.'),
     ('Where is it in relation to the industrial areas?', 'Villa Brando is in Latina, at Via Torino 19, in a residential neighbourhood near the town centre. The area’s main industrial zones, such as Latina Scalo, Borgo San Michele, Cisterna di Latina, Campoverde di Aprilia and Mazzocchio, are within reach by car.'),
-    ('How much does a corporate stay cost?', 'We don’t publish fixed rates: the quote depends on length of stay, number of people and services required. Fill in the form or message us on WhatsApp and we’ll reply with a proposal.'),
+    ('How much does a corporate stay cost?', 'Prices for your dates appear straight away in the booking engine, at the same conditions for all guests. For recurring trips or special requirements we can prepare a quote.'),
   ],
-  'band_h': 'Your team, at home', 'band_p': 'Tell us about your trip: we’ll reply with availability and a quote.',
+  'band_h': 'Your team, at home', 'band_p': 'Choose your dates and check availability and prices straight away.',
   'more': 'Discover Villa Brando Business Stay',
   'crumb_home': 'Home',
   'service_type': 'Corporate accommodation and long stays',
@@ -248,12 +248,27 @@ def form(L, sfx):
       f'<div class="cv-rq-result" hidden role="status"><h3></h3><p></p><div class="cv-rq-actions"><a class="cv-button" data-rq-wa target="_blank" rel="noopener">{L["rq"]["wa"]}</a><a class="cv-rq-mail" data-rq-mail>{L["mail"]}</a></div></div>'
       f'</form></div>')
 
+def sec_book(L, cream=False):
+    lang = L['lang']; i = lambda n: f'bk-{n}-{lang}'
+    t = {'it': ('Prenotazione diretta', 'Arrivo', 'Partenza', 'Adulti', 'Bambini', 'Cerca nel motore ufficiale', 'Scegliete le date e prenotate direttamente, alle stesse condizioni per tutti gli ospiti: nessun preventivo necessario.', 'Al passo successivo vedi subito se le date sono libere. Condizioni e pagamento sono gestiti in sicurezza da Direct-book.', 'Esigenze particolari? Richiedi un preventivo aziendale'),
+         'en': ('Direct booking', 'Arrival', 'Departure', 'Adults', 'Children', 'Search the official engine', 'Choose your dates and book directly, at the same conditions for all guests: no quote needed.', 'On the next step you’ll see right away if your dates are free. Conditions and payment are handled securely by Direct-book.', 'Special requirements? Request a corporate quote')}[lang]
+    ad = ''.join(f'<option{" selected" if n == 2 else ""}>{n}</option>' for n in range(1, 10))
+    ch = ''.join(f'<option{" selected" if n == 0 else ""}>{n}</option>' for n in range(0, 6))
+    return (f'<section class="cv-section{" cream" if cream else ""}" id="disponibilita"><div class="cv-wrap"><div class="cv-centered"><p class="cv-eyebrow">{t[0]}</p><h2 class="cv-heading">{L["book"]}</h2><p class="cv-biz-sub">{t[6]}</p></div>'
+            f'<form class="cv-book-widget cv-biz-book" data-direct-book data-locale="{lang}"><div class="cv-book-grid">'
+            f'<div><label for="{i("in")}">{t[1]}</label><input id="{i("in")}" name="checkin" type="date" required></div>'
+            f'<div><label for="{i("out")}">{t[2]}</label><input id="{i("out")}" name="checkout" type="date" required></div>'
+            f'<div><label for="{i("ad")}">{t[3]}</label><select id="{i("ad")}" name="adults">{ad}</select></div>'
+            f'<div><label for="{i("ch")}">{t[4]}</label><select id="{i("ch")}" name="children">{ch}</select></div></div>'
+            f'<button class="cv-button" type="submit">{t[5]}</button><p class="cv-book-note">{t[7]}</p></form>'
+            f'<p class="cv-centered cv-biz-quote-link"><a href="#preventivo">{t[8]}</a></p></div></section>')
+
 def hero(L, kind):
     k, h1, lead = (L['kicker'], L['h1'], L['lead']) if kind == 'main' else (L['l_kicker'], L['l_h1'], L['l_lead'])
     alt = 'Sala da pranzo luminosa di Villa Brando' if L['lang'] == 'it' else 'Bright dining room at Villa Brando'
     return (f'<section class="cv-page-hero cv-biz-hero"><img src="{A}/official/villa-dining-room-bright.webp" alt="{alt}" data-photo-code="B1" fetchpriority="high">'
             f'<div class="cv-wrap"><p class="cv-page-kicker">{k}</p><h1>{h1}</h1><p>{lead}</p>'
-            f'<div class="cv-biz-hero-actions"><a class="cv-button" href="#preventivo">{L["cta"]}</a><a class="cv-button outline cv-biz-wa" href="https://wa.me/393519768732" target="_blank" rel="noopener">{L["wa"]}</a></div></div></section>')
+            f'<div class="cv-biz-hero-actions"><a class="cv-button" href="#disponibilita">{L["book"]}</a><a class="cv-button outline" href="#preventivo">{L["cta"]}</a></div></div></section>')
 
 def sec_why(L, cream=True):
     cards = ''.join(f'<article class="cv-biz-card"><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for t, d in L['why'])
@@ -300,10 +315,10 @@ def page(L, kind):
     head, foot = head_and_foot(L)
     h = build_head(L, head, kind)
     if kind == 'main':
-        main = (hero(L, 'main') + f'<section class="cv-section"><div class="cv-wrap cv-biz-lead"><h2 class="cv-heading">{L["pos_h"]}</h2><p class="cv-biz-sub">{esc(L["pos_p"])}</p></div></section>' + sec_why(L) + sec_feat(L) + sec_area(L) + sec_dur(L) + sec_how(L) + sec_form(L, '') + sec_faq(L)
-                + band(L, '#preventivo', L['cta']))
+        main = (hero(L, 'main') + f'<section class="cv-section"><div class="cv-wrap cv-biz-lead"><h2 class="cv-heading">{L["pos_h"]}</h2><p class="cv-biz-sub">{esc(L["pos_p"])}</p></div></section>' + sec_book(L, cream=True) + sec_why(L, cream=False) + sec_feat(L) + sec_area(L) + sec_how(L) + sec_form(L, '') + sec_faq(L)
+                + band(L, '#disponibilita', L['book']))
     else:
-        main = (hero(L, 'landing') + sec_form(L, '-l', cream=True) + sec_why(L, cream=False) + sec_dur(L) + sec_area(L, short=True)
+        main = (hero(L, 'landing') + sec_book(L, cream=True) + sec_why(L, cream=False) + sec_area(L, short=True) + sec_form(L, '-l')
                 + band(L, f'{P}/{L["lang"]}/{L["slug"]}/', L['more']))
     foot = foot.replace('</body>', f'<script src="{A}/requests.js?v={RQ_V}" defer></script></body>')
     return h + '<main class="cv-biz">' + main + '</main>' + foot

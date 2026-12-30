@@ -641,3 +641,6 @@ html{touch-action:manipulation}
 .cv-biz-hero .cv-wrap{padding-top:64px}
 .cv-biz-hero h1{font-size:clamp(2.6rem,6vw,5.6rem)}
 @media (max-width:760px){.cv-biz-hero .cv-wrap{padding-top:96px}.cv-biz-hero h1{font-size:clamp(2.4rem,11vw,3.6rem)}}
+.cv-biz-book{max-width:900px;margin:30px auto 0}
+.cv-biz-quote-link{margin-top:18px;font-size:.86rem}
+.cv-biz-quote-link a{color:var(--cv-navy);text-decoration:underline}

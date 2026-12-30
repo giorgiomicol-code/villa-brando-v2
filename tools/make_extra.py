@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = '/villa-brando-v2/elegance'
 A = '/villa-brando-v2/assets'
 DOMAIN = 'https://www.villabrando.com'
-CSS_V = '67'
+CSS_V = '68'
 WA = 'https://wa.me/393519768732'
 esc = lambda s: html.escape(s, quote=True)
 
@@ -96,6 +96,7 @@ FAM = {
        ('Cosa trovano i bambini?', 'Una sala giochi con ping-pong, Nintendo Wii e freccette, un angolo bambini, altalena e scivolo in giardino; per i più piccoli una culla, tappeti gioco e un tunnel.'),
        ('Sono ammessi cani e altri animali?', 'Sì, animali piccoli e ben educati sono ammessi previa comunicazione, con un supplemento.'),
        ('Le biciclette sono incluse?', 'La villa mette a disposizione 8 biciclette, gratuite per soggiorni di almeno 7 notti.'),
+       ('È possibile soggiornare durante il Capodanno o altre festività?', 'Sì. Villa Brando è ideale per famiglie e gruppi di amici che desiderano trascorrere insieme festività e ricorrenze, nel rispetto della capienza autorizzata e delle regole della casa. Eventuali invitati esterni o eventi organizzati richiedono preventiva autorizzazione.'),
        ('Qual è il soggiorno minimo?', 'Il soggiorno minimo è di 3 notti; la villa si affitta sempre per intero.')],
   band_h='La vostra prossima vacanza insieme', band_p='Controllate le date libere e prenotate direttamente.', band_btn='Verifica le date', band_href=f'{P}/it/prenota/',
   faq_link_text='Famiglie e animali'),
@@ -123,6 +124,7 @@ FAM = {
        ('What is there for children?', 'A games room with table tennis, Nintendo Wii and darts, a kids’ corner, a swing and slide in the garden; for little ones a cot, play mats and a play tunnel.'),
        ('Are dogs and other pets allowed?', 'Yes, small and well-behaved pets are welcome on prior notice, for an extra fee.'),
        ('Are the bikes included?', 'The villa provides 8 bicycles, free for stays of 7 nights or more.'),
+       ('Can we stay over New Year’s Eve or other holidays?', 'Yes. Villa Brando is ideal for families and groups of friends who want to spend holidays and special occasions together, within the authorised capacity and the house rules. Outside guests or organised events require prior authorisation.'),
        ('What is the minimum stay?', 'The minimum stay is 3 nights; the villa is always rented as a whole.')],
   band_h='Your next holiday together', band_p='Check the free dates and book directly with us.', band_btn='Check availability', band_href=f'{P}/en/book/',
   faq_link_text='Families and pets'),
@@ -165,6 +167,9 @@ INT = {
        ('Rom', 'Mit dem Zug in etwa 35 Minuten vom Bahnhof Latina, der etwa 20 Autominuten von der Villa entfernt ist.'),
        ('Natur und Dörfer', 'Der Garten von Ninfa, Sermoneta und der Circeo-Nationalpark liegen in der Nähe.')],
   book_eyebrow='Buchen', book_h='Direkt buchen', book_p='Mindestaufenthalt 3 Nächte; die Villa wird immer vollständig vermietet. Freie Termine sehen Sie im Buchungssystem, Fragen beantworten wir per WhatsApp oder E-Mail.',
+  faq_h='Häufige Fragen', faq=[('Können wir Silvester oder andere Feiertage in der Villa verbringen?', 'Ja. Die Villa Brando ist ideal für Familien und Freundesgruppen, die Feiertage und besondere Anlässe gemeinsam verbringen möchten – im Rahmen der zulässigen Gästezahl und der Hausregeln.'),
+       ('Dürfen wir einen Geburtstag oder einen besonderen Anlass feiern?', 'Ja, wenn die Feier den gebuchten Gästen vorbehalten ist und die Hausregeln eingehalten werden. Externe Gäste oder organisierte Veranstaltungen bedürfen der vorherigen Genehmigung.'),
+       ('Kann man eine private Veranstaltung oder Dreharbeiten organisieren?', 'Anfragen für private Veranstaltungen, Foto- und Filmproduktionen werden gesondert geprüft und sind nicht in einer normalen Buchung enthalten. Schreiben Sie uns, was Sie planen.')],
   book_btn='Freie Termine ansehen', mail='E-Mail schreiben', more='Mehr Fotos und Informationen auf Englisch', foot_text='Ganze Villa zur alleinigen Nutzung, mit Garten und Fahrrädern.', foot_h=('Kontakt', 'Mehr'), privacy='Datenschutz (Englisch)', chan=('Direkt buchen', 'Auf Booking.com buchen', 'Auf Airbnb buchen'), mobile=('WhatsApp', 'Buchen')),
  'nl': dict(title='Privé vakantievilla in Lazio nabij Rome – Villa Brando',
   desc='Ruime privévilla in Latina, tussen Rome en de kust: vier slaapkamers, vier badkamers, privétuin, speelkamer en acht fietsen. Huisdieren welkom. Minimaal verblijf 3 nachten.',
@@ -186,6 +191,9 @@ INT = {
        ('Rome', 'Met de trein in ongeveer 35 minuten vanaf station Latina, dat op ongeveer 20 minuten rijden van de villa ligt.'),
        ('Natuur en dorpjes', 'De Tuin van Ninfa, Sermoneta en het Nationaal Park Circeo liggen dichtbij.')],
   book_eyebrow='Boeken', book_h='Rechtstreeks boeken', book_p='Minimaal verblijf 3 nachten; de villa wordt altijd in zijn geheel verhuurd. Vrije data ziet u in het boekingssysteem, vragen beantwoorden we via WhatsApp of e-mail.',
+  faq_h='Veelgestelde vragen', faq=[('Kunnen we oud en nieuw of andere feestdagen in de villa doorbrengen?', 'Ja. Villa Brando is ideaal voor gezinnen en vriendengroepen die samen feestdagen en bijzondere gelegenheden willen doorbrengen, binnen het toegestane aantal gasten en de huisregels.'),
+       ('Mogen we een verjaardag of bijzondere gelegenheid vieren?', 'Ja, als het feest voorbehouden is aan de gasten die de villa hebben geboekt en de huisregels worden nageleefd. Externe gasten of georganiseerde evenementen vereisen voorafgaande toestemming.'),
+       ('Kan ik een privé-evenement of opnames organiseren?', 'Aanvragen voor privé-evenementen, foto- en filmproducties worden apart beoordeeld en zijn niet inbegrepen bij een normale boeking. Laat ons weten wat u van plan bent.')],
   book_btn='Vrije data bekijken', mail='E-mail sturen', more='Meer foto’s en informatie in het Engels', foot_text='Hele villa voor exclusief gebruik, met tuin en fietsen.', foot_h=('Contact', 'Meer'), privacy='Privacy (Engels)', chan=('Direct boeken', 'Boeken via Booking.com', 'Boeken via Airbnb'), mobile=('WhatsApp', 'Boeken')),
 }
 BOOK = 'https://direct-book.com/properties/villabrando?locale=en&currency=EUR'
@@ -195,7 +203,7 @@ def intl_page(lang):
     head, _ = tmpl('en')
     url = f'{DOMAIN}/{lang}/'
     alts = [('it', f'{DOMAIN}/it/'), ('en', f'{DOMAIN}/en/'), ('de', f'{DOMAIN}/de/'), ('nl', f'{DOMAIN}/nl/'), ('x-default', f'{DOMAIN}/')]
-    h = set_head(head, L['title'], L['desc'], url, alts, lang, 'garden-front.webp', lodging_ld(lang, url, L['desc']))
+    h = set_head(head, L['title'], L['desc'], url, alts, lang, 'garden-front.webp', lodging_ld(lang, url, L['desc']) + faq_ld(lang, url, L['faq']))
     nav = ''.join(f'<a href="{href}">{t}</a>' for href, t in L['nav'])
     h = re.sub(r'<nav class="cv-links" data-menu[^>]*>.*?</nav>', f'<nav class="cv-links" data-menu>{nav}</nav>', h, flags=re.S)
     other = 'nl' if lang == 'de' else 'de'
@@ -211,7 +219,7 @@ def intl_page(lang):
     book = (f'<section class="cv-section" id="{ids[3]}"><div class="cv-wrap"><div class="cv-centered"><p class="cv-eyebrow">{L["book_eyebrow"]}</p><h2 class="cv-heading">{L["book_h"]}</h2><p class="cv-biz-sub">{esc(L["book_p"])}</p>'
             f'<div class="cv-biz-hero-actions cv-biz-center"><a class="cv-button" href="{BOOK}" target="_blank" rel="noopener">{L["book_btn"]}</a><a class="cv-button outline cv-biz-dark" href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a class="cv-button outline cv-biz-dark" href="mailto:villabrando.italy@gmail.com">{L["mail"]}</a></div>'
             f'<p class="cv-biz-note"><a href="{P}/en/">{L["more"]}</a></p></div></div></section>')
-    main = hero('garden-front.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], [(L['cta'][0], BOOK), (L['cta'][1], WA)]) + villa + fam + loc + book
+    main = hero('garden-front.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], [(L['cta'][0], BOOK), (L['cta'][1], WA)]) + villa + fam + loc + book + faq_sec('FAQ', L['faq_h'], L['faq'])
     foot = (f'<footer class="cv-full-footer"><div class="cv-wrap"><div class="cv-footer-grid"><div><img class="cv-footer-logo" src="{A}/official/villa-brando-logo.png" alt="Villa Brando"><p>{L["foot_text"]}</p></div>'
             f'<div><h3>{L["foot_h"][0]}</h3><a href="tel:+393519768732">+39 351 976 8732</a><a href="mailto:villabrando.italy@gmail.com">E-mail</a><a href="{WA}">WhatsApp</a></div>'
             f'<div><h3>{L["book_eyebrow"]}</h3><a href="{BOOK}" target="_blank" rel="noopener">{L["chan"][0]}</a><a href="https://www.booking.com/hotel/it/villa-brando-luxury-holiday-home.{lang}.html" target="_blank" rel="noopener">{L["chan"][1]}</a><a href="https://www.airbnb.{lang}/rooms/51818212" target="_blank" rel="noopener">{L["chan"][2]}</a></div>'
