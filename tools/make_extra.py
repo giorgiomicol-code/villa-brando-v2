@@ -134,7 +134,7 @@ def family_page(lang):
     url = f'{DOMAIN}/{lang}/{L["path"]}/'
     alts = [(lang, url), (other, f'{DOMAIN}/{other}/{L["other"]}/'), ('x-default', f'{DOMAIN}/it/famiglie/')]
     h = set_head(head, L['title'], L['desc'], url, alts, lang, 'garden-front.webp', faq_ld(lang, url, L['faq']))
-    h = re.sub(r'(<div class="cv-lang">.*?<a href=")[^"]*(">)', lambda m: m.group(1) + f'{P}/{other}/{L["other"]}/' + m.group(2), h, count=1, flags=re.S)
+    h = re.sub(r'(<div class="cv-lang">.*?<a href=")[^"]*(")', lambda m: m.group(1) + f'{P}/{other}/{L["other"]}/' + m.group(2), h, count=1, flags=re.S)
     main = (hero('garden-front.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], L['actions'])
             + editorial(L['two_eyebrow'], L['two_h'], [esc(p) for p in L['two_p']], L['two_items'], L['two_img'], L['two_alt'], cream=True)
             + editorial(L['kids_eyebrow'], L['kids_h'], [esc(p) for p in L['kids_p']], [], L['kids_img'], L['kids_alt'])
@@ -165,7 +165,7 @@ INT = {
        ('Rom', 'Mit dem Zug in etwa 35 Minuten vom Bahnhof Latina, der etwa 20 Autominuten von der Villa entfernt ist.'),
        ('Natur und Dörfer', 'Der Garten von Ninfa, Sermoneta und der Circeo-Nationalpark liegen in der Nähe.')],
   book_eyebrow='Buchen', book_h='Direkt buchen', book_p='Mindestaufenthalt 3 Nächte; die Villa wird immer vollständig vermietet. Freie Termine sehen Sie im Buchungssystem, Fragen beantworten wir per WhatsApp oder E-Mail.',
-  book_btn='Freie Termine ansehen', mail='E-Mail schreiben', more='Mehr Fotos und Informationen auf Englisch', foot_text='Ganze Villa zur alleinigen Nutzung, mit Garten und Fahrrädern.', foot_h=('Kontakt', 'Mehr'), privacy='Datenschutz (Englisch)', mobile=('WhatsApp', 'Buchen')),
+  book_btn='Freie Termine ansehen', mail='E-Mail schreiben', more='Mehr Fotos und Informationen auf Englisch', foot_text='Ganze Villa zur alleinigen Nutzung, mit Garten und Fahrrädern.', foot_h=('Kontakt', 'Mehr'), privacy='Datenschutz (Englisch)', chan=('Direkt buchen', 'Auf Booking.com buchen', 'Auf Airbnb buchen'), mobile=('WhatsApp', 'Buchen')),
  'nl': dict(title='Privé vakantievilla in Lazio nabij Rome – Villa Brando',
   desc='Ruime privévilla in Latina, tussen Rome en de kust: vier slaapkamers, vier badkamers, privétuin, speelkamer en acht fietsen. Huisdieren welkom. Minimaal verblijf 3 nachten.',
   nav=[('#villa', 'De villa'), ('#gezinnen', 'Gezinnen'), ('#ligging', 'Ligging'), ('#boeken', 'Boeken')], book='Beschikbaarheid',
@@ -186,7 +186,7 @@ INT = {
        ('Rome', 'Met de trein in ongeveer 35 minuten vanaf station Latina, dat op ongeveer 20 minuten rijden van de villa ligt.'),
        ('Natuur en dorpjes', 'De Tuin van Ninfa, Sermoneta en het Nationaal Park Circeo liggen dichtbij.')],
   book_eyebrow='Boeken', book_h='Rechtstreeks boeken', book_p='Minimaal verblijf 3 nachten; de villa wordt altijd in zijn geheel verhuurd. Vrije data ziet u in het boekingssysteem, vragen beantwoorden we via WhatsApp of e-mail.',
-  book_btn='Vrije data bekijken', mail='E-mail sturen', more='Meer foto’s en informatie in het Engels', foot_text='Hele villa voor exclusief gebruik, met tuin en fietsen.', foot_h=('Contact', 'Meer'), privacy='Privacy (Engels)', mobile=('WhatsApp', 'Boeken')),
+  book_btn='Vrije data bekijken', mail='E-mail sturen', more='Meer foto’s en informatie in het Engels', foot_text='Hele villa voor exclusief gebruik, met tuin en fietsen.', foot_h=('Contact', 'Meer'), privacy='Privacy (Engels)', chan=('Direct boeken', 'Boeken via Booking.com', 'Boeken via Airbnb'), mobile=('WhatsApp', 'Boeken')),
 }
 BOOK = 'https://direct-book.com/properties/villabrando?locale=en&currency=EUR'
 
@@ -199,7 +199,9 @@ def intl_page(lang):
     nav = ''.join(f'<a href="{href}">{t}</a>' for href, t in L['nav'])
     h = re.sub(r'<nav class="cv-links" data-menu[^>]*>.*?</nav>', f'<nav class="cv-links" data-menu>{nav}</nav>', h, flags=re.S)
     other = 'nl' if lang == 'de' else 'de'
-    h = re.sub(r'<div class="cv-lang">.*?</div>', f'<div class="cv-lang"><strong>{lang.upper()}</strong><span>/</span><a href="{P}/{other}/">{other.upper()}</a><span>/</span><a href="{P}/en/">EN</a><span>/</span><a href="{P}/it/">IT</a></div>', h, count=1, flags=re.S)
+    names = {'it': 'Italiano', 'en': 'English', 'de': 'Deutsch', 'nl': 'Nederlands'}
+    sel = '<span>/</span>'.join(f'<strong>{l.upper()}</strong>' if l == lang else f'<a href="{P}/{l}/" hreflang="{l}" lang="{l}" title="{names[l]}">{l.upper()}</a>' for l in ['it', 'en', 'de', 'nl'])
+    h = re.sub(r'<div class="cv-lang">.*?</div>', f'<div class="cv-lang">{sel}</div>', h, count=1, flags=re.S)
     h = re.sub(r'(<a class="cv-button" href=")[^"]*(">)[^<]*(</a><button class="cv-menu")', lambda m: m.group(1) + BOOK + '" target="_blank" rel="noopener' + m.group(2) + L['book'] + m.group(3), h, count=1)
     h = h.replace(f'<a href="{P}/en/"><img class="cv-brand-logo"', f'<a href="{P}/{lang}/"><img class="cv-brand-logo"', 1)
     ids = [x[0][1:] for x in L['nav']]
@@ -212,6 +214,7 @@ def intl_page(lang):
     main = hero('garden-front.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], [(L['cta'][0], BOOK), (L['cta'][1], WA)]) + villa + fam + loc + book
     foot = (f'<footer class="cv-full-footer"><div class="cv-wrap"><div class="cv-footer-grid"><div><img class="cv-footer-logo" src="{A}/official/villa-brando-logo.png" alt="Villa Brando"><p>{L["foot_text"]}</p></div>'
             f'<div><h3>{L["foot_h"][0]}</h3><a href="tel:+393519768732">+39 351 976 8732</a><a href="mailto:villabrando.italy@gmail.com">E-mail</a><a href="{WA}">WhatsApp</a></div>'
+            f'<div><h3>{L["book_eyebrow"]}</h3><a href="{BOOK}" target="_blank" rel="noopener">{L["chan"][0]}</a><a href="https://www.booking.com/hotel/it/villa-brando-luxury-holiday-home.{lang}.html" target="_blank" rel="noopener">{L["chan"][1]}</a><a href="https://www.airbnb.{lang}/rooms/51818212" target="_blank" rel="noopener">{L["chan"][2]}</a></div>'
             f'<div><h3>{L["foot_h"][1]}</h3><a href="{P}/en/">English</a><a href="{P}/it/">Italiano</a><a href="{P}/en/privacy/">{L["privacy"]}</a></div></div><div class="cv-legal">CIN IT059011C27L4KEECL</div></div></footer>'
             f'<div class="cv-mobile-bar"><a href="{WA}">{L["mobile"][0]}</a><a href="{BOOK}" target="_blank" rel="noopener">{L["mobile"][1]}</a></div>')
     _, en_foot = tmpl('en')

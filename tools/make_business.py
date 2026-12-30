@@ -197,7 +197,7 @@ def build_head(L, head, kind):
     h = h.replace(f'<nav class="cv-links" data-menu><a href="{P}/{lang}/">', f'<nav class="cv-links" data-menu aria-label="{"Navigazione" if lang == "it" else "Navigation"}"><a href="{P}/{lang}/">', 1)
     h = h.replace(f'<a href="{P}/{lang}/business-stay/">Business Stay</a>', f'<a class="active" href="{P}/{lang}/business-stay/">Business Stay</a>', 1)
     # lingua: link all'altra versione
-    h = re.sub(r'(<div class="cv-lang">.*?<a href=")[^"]*(">)', lambda m: m.group(1) + f'{P}/{other}/{other_path}/' + m.group(2), h, count=1, flags=re.S)
+    h = re.sub(r'(<div class="cv-lang">.*?<a href=")[^"]*(")', lambda m: m.group(1) + f'{P}/{other}/{other_path}/' + m.group(2), h, count=1, flags=re.S)
     return h
 
 def jsonld(L, kind):
