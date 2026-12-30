@@ -47,15 +47,15 @@ T = {
   'area_eyebrow': 'Il territorio', 'area_h': 'Vicina ai poli produttivi e farmaceutici',
   'area_p': 'La provincia di Latina è uno dei principali poli farmaceutici italiani, con stabilimenti tra Latina, Aprilia, Cisterna e Sermoneta. Villa Brando si trova a Latina, in un quartiere residenziale vicino al centro, e le principali aree produttive del territorio si raggiungono in auto.',
   'area': [
-    ('Latina Scalo', 'Agglomerato industriale e stazione ferroviaria sulla linea Roma–Napoli, a circa 20 minuti in auto dalla villa. Qui ha sede BSP Pharmaceuticals, specializzata nello sviluppo e nella produzione di farmaci oncologici.'),
-    ('Borgo San Michele', 'Stabilimento farmaceutico di Johnson & Johnson Innovative Medicine (Janssen), tra i più grandi del territorio.'),
-    ('Campoverde di Aprilia', 'Polo produttivo di AbbVie, con impianti di produzione e confezionamento di farmaci e di sintesi chimica.'),
-    ('Cisterna di Latina e Mazzocchio', 'Agglomerati industriali del Consorzio Industriale del Lazio, a nord e a sud-est di Latina.'),
-    ('Sermoneta', 'Stabilimenti di chimica farmaceutica, tra cui quello di Alfasigma, ai piedi dei Monti Lepini.'),
-    ('Borgo Sabotino', 'Ex centrale nucleare di Latina, in fase di smantellamento da parte di Sogin.'),
+    ('Latina Scalo', 'Agglomerato industriale e stazione ferroviaria sulla linea Roma–Napoli, a circa 20 minuti in auto dalla villa.'),
+    ('Borgo San Michele', 'Area produttiva con grandi stabilimenti farmaceutici, a sud-est di Latina.'),
+    ('Campoverde di Aprilia', 'Polo produttivo con stabilimenti farmaceutici e di chimica, a nord di Latina.'),
+    ('Cisterna di Latina e Mazzocchio', 'Agglomerati industriali a nord e a sud-est di Latina.'),
+    ('Sermoneta', 'Stabilimenti di chimica farmaceutica ai piedi dei Monti Lepini.'),
+    ('Borgo Sabotino', 'Ex centrale nucleare di Latina, in fase di smantellamento, vicino alla costa.'),
     ('Roma', 'In treno in circa 35 minuti dalla stazione di Latina, che dista circa 20 minuti in auto dalla villa.'),
   ],
-  'area_note': 'Le aziende sono citate solo per indicare le aree produttive vicine: Villa Brando non ha rapporti commerciali con esse.',
+  'area_note': '',
   'dur_eyebrow': 'Soggiorni aziendali', 'dur_h': '7, 14 o 28 notti, su misura',
   'dur_p': 'Prepariamo un preventivo dedicato in base a durata, numero di persone e servizi richiesti. Sono possibili anche durate diverse, a partire da 3 notti.',
   'dur': [
@@ -117,15 +117,15 @@ T = {
   'area_eyebrow': 'The area', 'area_h': 'Close to industrial and pharmaceutical hubs',
   'area_p': 'The province of Latina is one of Italy’s main pharmaceutical hubs, with plants around Latina, Aprilia, Cisterna and Sermoneta. Villa Brando is in Latina, in a residential neighbourhood near the town centre, and the area’s main industrial zones are within reach by car.',
   'area': [
-    ('Latina Scalo', 'Industrial area and railway station on the Rome–Naples line, about 20 minutes by car from the villa. Home to BSP Pharmaceuticals, specialised in developing and manufacturing oncology drugs.'),
-    ('Borgo San Michele', 'Pharmaceutical plant of Johnson & Johnson Innovative Medicine (Janssen), one of the largest in the area.'),
-    ('Campoverde di Aprilia', 'AbbVie production site, with pharmaceutical manufacturing, packaging and chemical synthesis plants.'),
-    ('Cisterna di Latina and Mazzocchio', 'Industrial areas of the Consorzio Industriale del Lazio, north and south-east of Latina.'),
-    ('Sermoneta', 'Pharmaceutical chemistry plants, including Alfasigma’s, at the foot of the Lepini mountains.'),
-    ('Borgo Sabotino', 'The former Latina nuclear power plant, being decommissioned by Sogin.'),
+    ('Latina Scalo', 'Industrial area and railway station on the Rome–Naples line, about 20 minutes by car from the villa.'),
+    ('Borgo San Michele', 'Production area with large pharmaceutical plants, south-east of Latina.'),
+    ('Campoverde di Aprilia', 'Production hub with pharmaceutical and chemical plants, north of Latina.'),
+    ('Cisterna di Latina and Mazzocchio', 'Industrial areas north and south-east of Latina.'),
+    ('Sermoneta', 'Pharmaceutical chemistry plants at the foot of the Lepini mountains.'),
+    ('Borgo Sabotino', 'The former Latina nuclear power plant, being decommissioned, near the coast.'),
     ('Rome', 'About 35 minutes by train from Latina station, which is about 20 minutes by car from the villa.'),
   ],
-  'area_note': 'Companies are named only to show the nearby industrial areas: Villa Brando has no business relationship with them.',
+  'area_note': '',
   'dur_eyebrow': 'Corporate stays', 'dur_h': '7, 14 or 28 nights, tailored',
   'dur_p': 'We prepare a dedicated quote based on length of stay, number of people and services required. Other lengths are possible too, from 3 nights.',
   'dur': [
@@ -271,7 +271,7 @@ def sec_area(L, short=False):
     items = L['area'] if not short else L['area'][:5]
     lis = ''.join(f'<li><strong>{esc(t)}</strong><span>{esc(d)}</span></li>' for t, d in items)
     return (f'<section class="cv-section cream" id="territorio"><div class="cv-wrap"><div class="cv-centered"><p class="cv-eyebrow">{L["area_eyebrow"]}</p><h2 class="cv-heading">{L["area_h"]}</h2><p class="cv-biz-sub">{esc(L["area_p"])}</p></div>'
-            f'<ul class="cv-biz-area">{lis}</ul><p class="cv-biz-note cv-centered">{esc(L["area_note"])}</p></div></section>')
+            f'<ul class="cv-biz-area">{lis}</ul>' + (f'<p class="cv-biz-note cv-centered">{esc(L["area_note"])}</p>' if L['area_note'] else '') + '</div></section>')
 
 def sec_dur(L, cta=True):
     cards = ''.join(f'<article class="cv-biz-dur"><strong>{esc(n)}</strong><h3>{esc(t)}</h3><p>{esc(d)}</p></article>' for n, t, d in L['dur'])
