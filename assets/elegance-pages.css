@@ -672,3 +672,6 @@ html{touch-action:manipulation}
   .cv-biz-hero>img[data-photo-code="B1"],#villa-hero>img{object-position:17% center}
   .cv-biz-hero>img[data-photo-code="F1"]{object-position:42% center}
 }
+/* Foto di apertura più alte nelle pagine del menu: +86 px su PC, +52 px su telefono */
+.cv-hero-tall{min-height:548px}
+@media (max-width:760px){.elegance .cv-hero-tall{min-height:434px}}
