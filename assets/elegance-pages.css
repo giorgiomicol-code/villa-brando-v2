@@ -673,3 +673,11 @@ html{touch-action:manipulation}
   .elegance .cv-coverflow[data-coverflow] .cv-photo{top:calc(50% - 8px);aspect-ratio:1.24;border-radius:12px}
 }
 @media (min-width:761px) and (max-width:1040px) and (orientation:portrait){.elegance .cv-coverflow[data-coverflow]{--cf-w:76vw}}
+/* PC: foto del Cover Flow in 16:9 (la didascalia di 56px si aggiunge sotto) */
+@media (min-width:1041px) and (min-height:521px){
+  .elegance .cv-coverflow[data-coverflow]{--cf-w:min(1200px,66vw,calc((100vh - 266px) * 16 / 9));--cf-h:calc(var(--cf-w) * 9 / 16 + 56px)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo{height:var(--cf-h);aspect-ratio:auto}
+}
+/* Inquadratura delle foto che col taglio centrale perdono il soggetto (sdraio, logo sulla foto) */
+.elegance .cv-coverflow .cv-photo img[data-photo-code="G9"]{object-position:center 92%}
+.elegance .cv-coverflow .cv-photo img[data-photo-code="G6"]{object-position:center 15%}
