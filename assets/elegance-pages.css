@@ -656,16 +656,19 @@ html{touch-action:manipulation}
   .elegance .cv-nav .cv-tools{grid-column:-2/-1;justify-self:end}
 }
 
-/* Foto di apertura luminose (Business Stay, Famiglie, DE, NL, La villa): niente filtro scuro, ombra solo dietro al testo */
+/* Foto di apertura (Business Stay, Famiglie, DE, NL, La villa): stessa luce della foto della Home, niente filtro scuro */
 .cv-biz-hero>img{filter:none}
-.cv-biz-hero::after,#villa-hero::after{background:linear-gradient(0deg,rgba(5,34,40,.28),rgba(5,34,40,0) 60%)}
-.cv-biz-hero .cv-wrap,#villa-hero .cv-wrap{text-shadow:0 1px 3px rgba(3,24,30,.75),0 0 14px rgba(3,24,30,.6)}
+.cv-biz-hero::after,#villa-hero::after{background:linear-gradient(90deg,rgba(3,34,34,.8),rgba(3,34,34,.24) 68%,rgba(3,34,34,.14))}
+.cv-biz-hero .cv-wrap,#villa-hero .cv-wrap{text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .cv-biz-hero .cv-button{text-shadow:none}
-.cv-biz-hero .cv-button.outline{background:rgba(5,34,40,.55)}
-.cv-biz-hero .cv-wrap::before,#villa-hero .cv-wrap::before{content:'';position:absolute;z-index:-1;left:-340px;top:-110px;bottom:-90px;width:1280px;background:radial-gradient(closest-side,rgba(5,34,40,.76) 0%,rgba(5,34,40,.68) 45%,rgba(5,34,40,0) 100%)}
+.cv-biz-hero{min-height:600px}
+.cv-biz-hero>img[data-photo-code="F1"]{object-position:center 36%}
 /* La villa: la foto riempie tutta la fascia, senza bordi sfocati */
 #villa-hero::before{content:none}
 @media (max-width:760px){
-  .cv-biz-hero::after,#villa-hero::after{background:linear-gradient(0deg,rgba(5,34,40,.66) 0%,rgba(5,34,40,.5) 65%,rgba(5,34,40,.08) 100%)}
-  .cv-biz-hero .cv-wrap::before,#villa-hero .cv-wrap::before{content:none}
+  .elegance .cv-biz-hero{min-height:560px}
+  .cv-biz-hero .cv-wrap{padding-top:176px}
+  .cv-biz-hero::after,#villa-hero::after{background:linear-gradient(0deg,rgba(3,34,34,.72) 0%,rgba(3,34,34,.52) 60%,rgba(3,34,34,.06) 100%)}
+  .cv-biz-hero>img[data-photo-code="B1"],#villa-hero>img{object-position:17% center}
+  .cv-biz-hero>img[data-photo-code="F1"]{object-position:42% center}
 }
