@@ -655,3 +655,21 @@ html{touch-action:manipulation}
   .elegance .cv-links a::after{display:none}
   .elegance .cv-nav .cv-tools{grid-column:-2/-1;justify-self:end}
 }
+
+/* Tutte le pagine: Cover Flow grande a tutta larghezza. --cf-w = larghezza della foto centrale, limitata anche dall'altezza dello schermo */
+.elegance .cv-about,.elegance .cv-section{overflow-x:clip}
+@media not all and (orientation:landscape) and (max-height:520px){
+  .elegance .cv-coverflow[data-coverflow]{--cf-w:min(1120px,64vw,calc((100vh - 210px) * 1.42));--cf-h:calc(var(--cf-w) / 1.42);width:100vw;height:calc(var(--cf-h) + 90px);margin:14px 0 0 calc(50% - 50vw);perspective:2000px;perspective-origin:center 50%;overflow:visible}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo{top:calc(50% - 14px);width:var(--cf-w);aspect-ratio:1.42;border-radius:14px}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-previous-one{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * -.6)) translateZ(-125px) rotateY(34deg) scale(.8)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-next-one{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * .6)) translateZ(-125px) rotateY(-34deg) scale(.8)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-previous-two{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * -1.08)) translateZ(-235px) rotateY(34deg) scale(.66)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-next-two{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * 1.08)) translateZ(-235px) rotateY(-34deg) scale(.66)}
+  .elegance .cv-coverflow[data-coverflow] + .cv-coverflow-controls{margin-top:0}
+}
+@media (min-width:1041px){.elegance .cv-coverflow[data-coverflow] .cv-photo .cv-photo-caption{flex-basis:56px;font-size:1.2rem}}
+@media (max-width:760px) and (orientation:portrait){
+  .elegance .cv-coverflow[data-coverflow]{--cf-w:86vw;--cf-h:calc(var(--cf-w) / 1.24);height:calc(var(--cf-h) + 44px)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo{top:calc(50% - 8px);aspect-ratio:1.24;border-radius:12px}
+}
+@media (min-width:761px) and (max-width:1040px) and (orientation:portrait){.elegance .cv-coverflow[data-coverflow]{--cf-w:76vw}}
