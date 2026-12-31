@@ -681,3 +681,12 @@ html{touch-action:manipulation}
 /* Inquadratura delle foto che col taglio centrale perdono il soggetto (sdraio, logo sulla foto) */
 .elegance .cv-coverflow .cv-photo img[data-photo-code="G9"]{object-position:center 92%}
 .elegance .cv-coverflow .cv-photo img[data-photo-code="G6"]{object-position:center 15%}
+/* PC e tablet: Cover Flow raccolto al centro, con bianco ai lati. Le foto laterali spuntano appena (ingombro totale circa 1,43 volte la foto centrale) */
+@media (min-width:761px) and (min-height:521px){
+  .elegance .cv-coverflow[data-coverflow]{--cf-w:min(1020px,60vw,calc((100vh - 266px) * 16 / 9))}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-previous-one{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * -.335)) translateZ(-125px) rotateY(34deg) scale(.8)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-next-one{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * .335)) translateZ(-125px) rotateY(-34deg) scale(.8)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-previous-two{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * -.5)) translateZ(-235px) rotateY(34deg) scale(.66)}
+  .elegance .cv-coverflow[data-coverflow] .cv-photo.is-next-two{transform:translate(-50%,-50%) translateX(calc(var(--cf-w) * .5)) translateZ(-235px) rotateY(-34deg) scale(.66)}
+}
+@media (min-width:1041px) and (min-height:521px){.elegance .cv-coverflow[data-coverflow]{--cf-w:min(1020px,50vw,calc((100vh - 266px) * 16 / 9))}}
