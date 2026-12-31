@@ -48,7 +48,7 @@ def lodging_ld(lang, url, desc):
 
 def hero(img, alt, kicker, h1, lead, actions):
     btns = ''.join(f'<a class="cv-button{" outline" if k else ""}" href="{h}"{" target=\"_blank\" rel=\"noopener\"" if h.startswith("http") else ""}>{t}</a>' for k, (t, h) in enumerate(actions))
-    return (f'<section class="cv-page-hero cv-biz-hero"><img src="{A}/official/{img}" alt="{esc(alt)}" fetchpriority="high">'
+    return (f'<section class="cv-page-hero cv-biz-hero"><img src="{A}/official/{img}" alt="{esc(alt)}" data-photo-code="F1" fetchpriority="high">'
             f'<div class="cv-wrap"><p class="cv-page-kicker">{kicker}</p><h1>{h1}</h1><p>{lead}</p><div class="cv-biz-hero-actions">{btns}</div></div></section>')
 
 def editorial(eyebrow, h2, paras, items, img, alt, cream=False, flip=False):
@@ -78,7 +78,7 @@ FAM = {
   kicker='Famiglie · Bambini · Animali · Bici', h1='Una villa per tutta la famiglia',
   lead='Villa Brando è una villa vacanze per famiglie nel Lazio: 450 m² a Latina riservati solo a voi, con 4 camere, 4 bagni e un giardino privato, tra Roma, Sabaudia e il Circeo.',
   actions=[('Verifica le date', f'{P}/it/prenota/'), ('Scrivi su WhatsApp', WA)],
-  hero_alt='Giardino e facciata di Villa Brando',
+  hero_alt='Vista esterna di Villa Brando con patio e giardino',
   two_eyebrow='Due famiglie, una villa', two_h='Villa per due famiglie vicino Roma',
   two_p=['Spazio per tutti, senza rinunciare alla privacy: 4 camere da letto e 4 bagni significano niente code al mattino, anche quando viaggiano insieme due famiglie o più generazioni.', 'Ci si ritrova nei saloni, nella grande sala da pranzo o in giardino, e la cucina attrezzata permette di cucinare per tutti. Le camere vengono preparate in base al numero e alla composizione del gruppo.'],
   two_items=['Villa intera di 450 m², fino a 9 ospiti', '4 letti matrimoniali, 2 letti singoli extra e 1 culla', '4 bagni, 2 con doccia idromassaggio', '3 saloni e una grande sala da pranzo', 'Cucina attrezzata e lavatrice', '2 posti auto'],
@@ -106,7 +106,7 @@ FAM = {
   kicker='Families · Children · Pets · Bikes', h1='A villa for the whole family',
   lead='Villa Brando is a private family holiday villa near Rome: 450 m² in Latina reserved for you alone, with 4 bedrooms, 4 bathrooms and a private garden, between Rome, Sabaudia and Circeo.',
   actions=[('Check availability', f'{P}/en/book/'), ('Message us on WhatsApp', WA)],
-  hero_alt='Garden and façade of Villa Brando',
+  hero_alt='Exterior view of Villa Brando with patio and garden',
   two_eyebrow='Two families, one villa', two_h='Holiday home for two families near Rome',
   two_p=['Room for everyone without giving up privacy: 4 bedrooms and 4 bathrooms mean no morning queues, even when two families or several generations travel together.', 'Everyone meets in the living rooms, the large dining room or the garden, and the equipped kitchen makes cooking for the whole group easy. Bedrooms are made up according to the number and make-up of the group.'],
   two_items=['Entire 450 m² villa, up to 9 guests', '4 double beds, 2 extra single beds and 1 cot', '4 bathrooms, 2 with hydromassage shower', '3 living rooms and a large dining room', 'Equipped kitchen and washing machine', '2 parking spaces'],
@@ -137,7 +137,7 @@ def family_page(lang):
     alts = [(lang, url), (other, f'{DOMAIN}/{other}/{L["other"]}/'), ('x-default', f'{DOMAIN}/it/famiglie/')]
     h = set_head(head, L['title'], L['desc'], url, alts, lang, 'garden-front.webp', faq_ld(lang, url, L['faq']))
     h = re.sub(r'(<div class="cv-lang">.*?<a href=")[^"]*(")', lambda m: m.group(1) + f'{P}/{other}/{L["other"]}/' + m.group(2), h, count=1, flags=re.S)
-    main = (hero('garden-front.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], L['actions'])
+    main = (hero('home-teaser-exterior-1.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], L['actions'])
             + editorial(L['two_eyebrow'], L['two_h'], [esc(p) for p in L['two_p']], L['two_items'], L['two_img'], L['two_alt'], cream=True)
             + editorial(L['kids_eyebrow'], L['kids_h'], [esc(p) for p in L['kids_p']], [], L['kids_img'], L['kids_alt'])
             + cards(L['more_eyebrow'], L['more_h'], '', [(t, esc(d)) for t, d in L['more']], cream=True)
@@ -152,7 +152,7 @@ INT = {
   nav=[('/villa-brando-v2/elegance/en/', 'Home'), ('#villa', 'Die Villa'), ('#familien', 'Familien'), ('#lage', 'Lage'), ('#buchen', 'Buchen')], book='Verfügbarkeit',
   kicker='Latina · Rom · Sabaudia · Circeo', h1='Ferienvilla für Familien bei Rom',
   lead='Villa Brando ist eine großzügige private Ferienvilla in Latina, zwischen Rom und der Küste von Sabaudia und San Felice Circeo. Mit vier Schlafzimmern, vier Badezimmern, einem privaten Garten, einem Spielzimmer und acht Fahrrädern bietet sie viel Platz für Familien und gemeinsam reisende Freunde. Auch Haustiere sind willkommen. Die Villa steht den Gästen zur alleinigen Nutzung zur Verfügung.',
-  cta=('Verfügbarkeit prüfen', 'WhatsApp'), hero_alt='Garten der Villa Brando mit blühendem Weg',
+  cta=('Verfügbarkeit prüfen', 'WhatsApp'), hero_alt='Außenansicht der Villa Brando mit Terrasse und Garten',
   villa_eyebrow='Die Villa', villa_h='Ferienvilla für zwei Familien',
   villa_p=['450 m² nur für Ihre Gruppe: Wer mit zwei Familien oder mehreren Generationen reist, hat genug Raum für gemeinsame Momente und für Ruhe. Vier Bäder bedeuten keine Warteschlangen am Morgen.'],
   villa_items=['Ganze Villa mit 450 m², bis zu 9 Gäste', '4 Doppelbetten, 2 zusätzliche Einzelbetten, 1 Babybett', '4 Badezimmer, 2 davon mit Whirlpool-Dusche', '3 Wohnzimmer und ein großes Esszimmer', 'Ausgestattete Küche und Waschmaschine', 'WLAN, Klimaanlage, 2 Parkplätze'],
@@ -176,7 +176,7 @@ INT = {
   nav=[('/villa-brando-v2/elegance/en/', 'Home'), ('#villa', 'De villa'), ('#gezinnen', 'Gezinnen'), ('#ligging', 'Ligging'), ('#boeken', 'Boeken')], book='Beschikbaarheid',
   kicker='Latina · Rome · Sabaudia · Circeo', h1='Vakantievilla voor gezinnen nabij Rome',
   lead='Villa Brando is een ruime privévakantievilla in Latina, tussen Rome en de kust van Sabaudia en San Felice Circeo. Met vier slaapkamers, vier badkamers, een privétuin, een speelkamer en acht fietsen is de villa geschikt voor grote gezinnen en twee gezinnen die samen op vakantie gaan. Huisdieren zijn welkom. De gasten beschikken exclusief over de gehele villa.',
-  cta=('Beschikbaarheid bekijken', 'WhatsApp'), hero_alt='Tuin van Villa Brando met bloeiend pad',
+  cta=('Beschikbaarheid bekijken', 'WhatsApp'), hero_alt='Buitenaanzicht van Villa Brando met terras en tuin',
   villa_eyebrow='De villa', villa_h='Vakantievilla voor twee gezinnen in Italië',
   villa_p=['450 m² alleen voor uw groep: wie met twee gezinnen of meerdere generaties reist, heeft ruimte om samen te zijn én om tot rust te komen. Vier badkamers betekenen geen wachtrijen in de ochtend.'],
   villa_items=['Hele villa van 450 m², tot 9 gasten', '4 tweepersoonsbedden, 2 extra eenpersoonsbedden, 1 babybedje', '4 badkamers, waarvan 2 met hydromassagedouche', '3 woonkamers en een grote eetkamer', 'Uitgeruste keuken en wasmachine', 'Wifi, airconditioning, 2 parkeerplaatsen'],
@@ -219,7 +219,7 @@ def intl_page(lang):
     book = (f'<section class="cv-section" id="{ids[3]}"><div class="cv-wrap"><div class="cv-centered"><p class="cv-eyebrow">{L["book_eyebrow"]}</p><h2 class="cv-heading">{L["book_h"]}</h2><p class="cv-biz-sub">{esc(L["book_p"])}</p>'
             f'<div class="cv-biz-hero-actions cv-biz-center"><a class="cv-button" href="{BOOK}" target="_blank" rel="noopener">{L["book_btn"]}</a><a class="cv-button outline cv-biz-dark" href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a class="cv-button outline cv-biz-dark" href="mailto:villabrando.italy@gmail.com">{L["mail"]}</a></div>'
             f'<p class="cv-biz-note"><a href="{P}/en/">{L["more"]}</a></p></div></div></section>')
-    main = hero('garden-path-flowers.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], [(L['cta'][0], BOOK), (L['cta'][1], WA)]) + villa + fam + loc + book + faq_sec('FAQ', L['faq_h'], L['faq'])
+    main = hero('home-teaser-exterior-1.webp', L['hero_alt'], L['kicker'], L['h1'], L['lead'], [(L['cta'][0], BOOK), (L['cta'][1], WA)]) + villa + fam + loc + book + faq_sec('FAQ', L['faq_h'], L['faq'])
     foot = (f'<footer class="cv-full-footer"><div class="cv-wrap"><div class="cv-footer-grid"><div><img class="cv-footer-logo" src="{A}/official/villa-brando-logo.png" alt="Villa Brando"><p>{L["foot_text"]}</p></div>'
             f'<div><h3>{L["foot_h"][0]}</h3><a href="tel:+393519768732">+39 351 976 8732</a><a href="mailto:villabrando.italy@gmail.com">E-mail</a><a href="{WA}">WhatsApp</a></div>'
             f'<div><h3>{L["book_eyebrow"]}</h3><a href="{BOOK}" target="_blank" rel="noopener">{L["chan"][0]}</a><a href="https://www.booking.com/hotel/it/villa-brando-luxury-holiday-home.{lang}.html" target="_blank" rel="noopener">{L["chan"][1]}</a><a href="https://www.airbnb.{lang}/rooms/51818212" target="_blank" rel="noopener">{L["chan"][2]}</a></div>'

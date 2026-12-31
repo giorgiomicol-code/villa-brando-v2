@@ -265,8 +265,8 @@ def sec_book(L, cream=False):
 
 def hero(L, kind):
     k, h1, lead = (L['kicker'], L['h1'], L['lead']) if kind == 'main' else (L['l_kicker'], L['l_h1'], L['l_lead'])
-    alt = 'Sala da pranzo luminosa di Villa Brando' if L['lang'] == 'it' else 'Bright dining room at Villa Brando'
-    return (f'<section class="cv-page-hero cv-biz-hero"><img src="{A}/official/villa-dining-room-bright.webp" alt="{alt}" data-photo-code="B1" fetchpriority="high">'
+    alt = 'Corridoio con porte a persiana aperte e vista sul giardino' if L['lang'] == 'it' else 'Hallway with open louvred doors and a view of the garden'
+    return (f'<section class="cv-page-hero cv-biz-hero"><img src="{A}/official/villa-hero-hallway.webp" alt="{alt}" data-photo-code="B1" fetchpriority="high">'
             f'<div class="cv-wrap"><p class="cv-page-kicker">{k}</p><h1>{h1}</h1><p>{lead}</p>'
             f'<div class="cv-biz-hero-actions"><a class="cv-button" href="#disponibilita">{L["book"]}</a><a class="cv-button outline" href="#preventivo">{L["cta"]}</a></div></div></section>')
 
