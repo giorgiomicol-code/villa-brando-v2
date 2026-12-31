@@ -674,3 +674,29 @@ html{touch-action:manipulation}
   .cv-hero-tall{min-height:548px}
   .cv-biz-hero{min-height:600px}
 }
+/* Testata su telefono e tablet: pulsante del menu sempre a destra e sempre dentro lo schermo */
+@media (max-width:1040px){
+  .elegance .cv-nav{grid-template-columns:auto 1fr}
+  .elegance .cv-nav .cv-tools{grid-column:-2/-1;justify-self:end}
+  .elegance .cv-menu{flex:none}
+}
+@media (max-width:760px){
+  /* "clip" e non "hidden": con hidden la testata fissa non resta in alto durante lo scorrimento */
+  body.elegance{overflow-x:clip}
+  body.elegance.menu-open{overflow-x:clip;overflow-y:visible}
+}
+@media (max-width:374px){
+  .elegance .cv-brand-logo{width:92px}
+  .elegance .cv-nav,.elegance .cv-tools{gap:8px}
+  .elegance .cv-lang{gap:3px;font-size:.7rem}
+}
+/* Telefono in orizzontale: testata più bassa e foto laterali del Cover Flow sempre accostate a quella centrale */
+@media (orientation:landscape) and (max-height:520px){
+  .elegance .cv-nav{min-height:58px}
+  .elegance .cv-brand-logo{width:104px}
+  .elegance .cv-coverflow{--cl-w:min(52vw,calc(min(76vh,330px) * 1.15))}
+  .elegance .cv-coverflow .cv-photo.is-previous-one{transform:translate(-50%,-50%) translateX(calc(var(--cl-w) * -.62)) translateZ(-125px) rotateY(38deg) scale(.79)}
+  .elegance .cv-coverflow .cv-photo.is-next-one{transform:translate(-50%,-50%) translateX(calc(var(--cl-w) * .62)) translateZ(-125px) rotateY(-38deg) scale(.79)}
+  .elegance .cv-coverflow .cv-photo.is-previous-two{opacity:.42;transform:translate(-50%,-50%) translateX(calc(var(--cl-w) * -1.24)) translateZ(-235px) rotateY(38deg) scale(.64)}
+  .elegance .cv-coverflow .cv-photo.is-next-two{opacity:.42;transform:translate(-50%,-50%) translateX(calc(var(--cl-w) * 1.24)) translateZ(-235px) rotateY(-38deg) scale(.64)}
+}
