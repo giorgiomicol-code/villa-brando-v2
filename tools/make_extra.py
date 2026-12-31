@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = '/villa-brando-v2/elegance'
 A = '/villa-brando-v2/assets'
 DOMAIN = 'https://www.villabrando.com'
-CSS_V = '68'
+CSS_V = '69'
 WA = 'https://wa.me/393519768732'
 esc = lambda s: html.escape(s, quote=True)
 
